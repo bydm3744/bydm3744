@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
@@ -53,13 +54,13 @@
       </div>
 
       <div class="topbar-actions">
-        <button id="voiceWelcomeBtn" class="pill-btn glow-btn" type="button" title="تشغيل الترحيب الصوتي">
+        <button id="voiceWelcomeBtn" class="pill-btn glow-btn" type="button" title="تشغيل الترحيب الصوتي" aria-hidden="true">
           🔊
         </button>
         <button id="themeToggleBtn" class="icon-btn" type="button" title="تبديل الوضع النهاري والليلي" aria-label="تبديل الوضع النهاري والليلي">
           🌓
         </button>
-        <button id="langToggleBtn" class="pill-btn" type="button">English</button>
+        <button id="langToggleBtn" class="lang-toggle-btn" type="button" title="Switch language" aria-label="Switch language">EN</button>
         <button id="openCompareModalBtn" class="pill-btn accent-btn" type="button">
           ⚖️ المقارنة (<span id="compareCount">0</span>/3)
         </button>
@@ -680,6 +681,7 @@
 
   <script src="js/effects.js"></script>
   <script src="js/robot-guide.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="js/app.js"></script>
 </body>
 </html>

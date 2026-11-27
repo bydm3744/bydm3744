@@ -5,29 +5,43 @@ class SakinaRobotGuide {
     this.speakCurrentBtn = document.getElementById("robotSpeakCurrentBtn");
     this.voiceBtn = document.getElementById("robotVoiceBtn");
     this.lastText = "";
-    this.voiceProfileIndex = 0;
-    this.voiceProfiles = [
-      { label: "دافئ", lang: "ar-EG", rate: 0.92, pitch: 1.08 },
-      { label: "واضح", lang: "ar-SA", rate: 0.88, pitch: 0.88 },
-      { label: "نشط", lang: "ar-EG", rate: 1.05, pitch: 1.18 }
-    ];
+    this.language = document.documentElement.lang === "en" ? "en" : "ar";
 
     this.stageGuides = {
-      home: "إحنا في الرئيسية! هنا هتلاقي لمحة عن العقارات، وتقدر تحسب ميزانيتك، وتتفرج على الوحدات، أو تحجز معاينة. كمان هتلاقي مواعيدك المحجوزة هنا.",
-      properties: "من هنا تقدر تدور على العقار بالاسم أو المنطقة، وتفلتر حسب النوع والسعر والمساحة. افتح أي وحدة علشان تتفرج على غرفها، أو ضيفها للمفضلة والمقارنة.",
-      favorites: "هنا هتلاقي كل الوحدات اللي دوست على علامة القلب فيها، علشان ترجع لها وقت ما تحب وتقارن بينها.",
-      map: "دي خريطة العقارات. تقدر تصفيها حسب نوع الوحدة، وتكبرها لحد ما تبقى على الشاشة كلها. دوس على أي دبوس علشان تشوف تفاصيل العقار.",
-      calculators: "هنا عندك أربع حاسبات: الأقساط، وعائد الإيجار، وتكلفة التشطيب والفرش، وحاسبة تقارن بيها بين الإيجار والتمليك.",
-      guide: "هنا هتلاقي شرح أدوات سكينة. دوس على زرار الاستماع علشان أشرحلك الموقع بالصوت.",
-      database: "هنا تقدر تضيف إعلانات، وتعدل بياناتها أو تمسحها، وكمان تصدّرها أو تستوردها من ملف JSON. بيانات القسم ده بتظهر لما تفتحه.",
-      "calc-installment": "اكتب سعر الوحدة والمقدم ومدة التقسيط وطريقة السداد، وهتلاقي قدامك ملخص الخطة وجدول الأقساط. وتقدر كمان تبعتهم على واتساب.",
-      "calc-roi": "اكتب سعر الشراء والإيجار الشهري والمصاريف، وهتعرف صافي العائد اللي ممكن يطلعلك كل سنة.",
-      "calc-finishing": "اختار مساحة الوحدة ومستوى التشطيب، وحدد الإضافات زي التكييف والمطبخ والسمارت هوم، وهتحسبلك التكلفة كلها.",
-      "calc-rentVsBuy": "هنا تقدر تقارن هتدفع إيجار قد إيه، بتكلفة التمليك من مقدم وأقساط على مدار السنين اللي تختارها.",
-      "modal-affordability": "اختار هتحسب بميزانيتك كلها ولا بالقسط الشهري اللي يناسبك، وأنا هوريك الوحدات اللي على قد ميزانيتك.",
-      "modal-booking": "اختار العقار، واكتب اسمك ورقمك، وحدد نوع المعاينة والميعاد المناسب ليك، وبعدها أكد الحجز.",
-      "modal-compare": "هنا هتلاقي الوحدات اللي اخترتها جنب بعض، علشان تقارن السعر والمكان والمساحة وعدد الغرف وميعاد التسليم.",
-      "modal-property": "هنا تقدر تتفرج على تفاصيل الوحدة، وتتنقل بين الغرف وتشغل الجولة، وكمان تعرف معلومات الصيانة والعدادات والجراج."
+      ar: {
+        home: "أهلا بك في الصفحة الرئيسية. يمكنك استعراض العقارات، وحساب الميزانية، ومقارنة الوحدات، أو حجز معاينة.",
+        properties: "من هنا يمكنك البحث عن العقار بالاسم أو المنطقة، وتحديد النوع والسعر والمساحة. افتح أي وحدة لمشاهدة غرفها وإضافة العقار للمفضلة والمقارنة.",
+        favorites: "هنا ستجد جميع العقارات التي أضفتها إلى المفضلة؛ يمكنك الرجوع إليها ومقارنتها متى شئت.",
+        map: "هذه خريطة العقارات التفاعلية. يمكنك تصفية الوحدات حسب النوع وتكبير الخريطة، ثم الضغط على أي موقع لعرض تفاصيله.",
+        calculators: "هنا توجد حاسبة الأقساط، وعائد الإيجار، وتكلفة التشطيب والفرش، ومقارنة الإيجار بالتمليك.",
+        guide: "ستجد في هذا القسم شرحا لكيفية استخدام أقسام الموقع وأدواته.",
+        database: "من هنا يمكن إدارة بيانات العقارات، وإضافة الإعلانات وتعديلها وحذفها واستيرادها أو تصديرها.",
+        "calc-installment": "أدخل سعر الوحدة والمقدم ومدة التقسيط، وستظهر لك الخطة وجدول الأقساط ويمكنك إرسالها عبر واتساب.",
+        "calc-roi": "أدخل سعر الشراء والإيجار الشهري والمصاريف السنوية لمعرفة صافي العائد المتوقع.",
+        "calc-finishing": "اختر مساحة الوحدة ومستوى التشطيب والإضافات، وسنحسب لك التكلفة الإجمالية.",
+        "calc-rentVsBuy": "يمكنك هنا مقارنة تكلفة الإيجار ببدء التمليك من خلال مقدم الأقساط ومدة السداد.",
+        "modal-affordability": "اختر طريقة الحساب بالميزانية أو بالقسط الشهري، وسنعرض لك الوحدات المناسبة.",
+        "modal-booking": "اختر العقار، وأدخل اسمك ورقمك، وحدد نوع المعاينة والموعد المناسب ثم أكد الحجز.",
+        "modal-compare": "قارن الوحدات المختارة من حيث السعر والموقع والمساحة والغرف وموعد التسليم.",
+        "modal-property": "يمكنك استعراض تفاصيل الوحدة والتنقل بين الغرف وتشغيل الجولة الداخلية."
+      },
+      en: {
+        home: "Welcome to the main page. Explore properties, calculate your budget, compare homes, or book a viewing.",
+        properties: "Search by name or area, filter by property type, price, and size, then open a property to view its rooms or save it for comparison.",
+        favorites: "Here are all the properties you have saved as favorites. You can review and compare them whenever you like.",
+        map: "This is the interactive property map. Filter locations by type, enlarge the map, and select a pin to view property details.",
+        calculators: "Use the installment calculator, rental return calculator, finishing cost estimator, or rent-versus-buy comparison.",
+        guide: "This section explains how to use the website's tools and property services.",
+        database: "Manage property records here: add, edit, delete, import, or export listings.",
+        "calc-installment": "Enter the property price, down payment, and repayment period to see the payment plan and schedule.",
+        "calc-roi": "Enter the purchase price, monthly rent, and annual expenses to estimate the expected rental return.",
+        "calc-finishing": "Choose the unit area, finishing level, and optional extras to calculate the total finishing cost.",
+        "calc-rentVsBuy": "Compare renting with buying based on the down payment, monthly installments, and repayment period.",
+        "modal-affordability": "Choose whether to calculate from your total budget or monthly payment, then we will show suitable properties.",
+        "modal-booking": "Select a property, enter your name and phone number, choose your preferred viewing, and confirm the booking.",
+        "modal-compare": "Compare selected properties by price, location, area, number of rooms, and delivery date.",
+        "modal-property": "View the property details, move between rooms, and start the interior room tour."
+      }
     };
 
     this.bindEvents();
@@ -57,18 +71,21 @@ class SakinaRobotGuide {
     if (this.bubbleText) {
       this.bubbleText.textContent = text;
     }
-    const profile = this.voiceProfiles[this.voiceProfileIndex];
-    this.playChime(profile.pitch);
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = profile.lang;
-      utter.rate = profile.rate;
-      utter.pitch = profile.pitch;
+      utter.lang = this.language === "en" ? "en-US" : "ar-EG";
+      utter.rate = this.language === "en" ? 0.94 : 0.88;
+      utter.pitch = 1;
       const voices = window.speechSynthesis.getVoices();
-      const matchingVoice = voices.find((voice) => voice.lang.toLowerCase() === profile.lang.toLowerCase())
-        || voices.find((voice) => voice.lang.toLowerCase().startsWith(profile.lang.split("-")[0].toLowerCase()));
+      const langPrefix = this.language === "en" ? "en-" : "ar";
+      const matchingVoice = voices.find((voice) => {
+        const name = voice.name.toLowerCase();
+        return voice.lang.toLowerCase().startsWith(langPrefix) &&
+          (name.includes("natural") || name.includes("zira") || name.includes("samantha") || name.includes("google"));
+      }) || voices.find((voice) => voice.lang.toLowerCase().startsWith(langPrefix))
+        || voices.find((voice) => voice.lang.toLowerCase().startsWith(langPrefix.split("-")[0]));
       if (matchingVoice) utter.voice = matchingVoice;
       utter.onstart = () => this.avatarBtn?.classList.add("speaking");
       utter.onend = () => this.avatarBtn?.classList.remove("speaking");
@@ -78,24 +95,22 @@ class SakinaRobotGuide {
   }
 
   announceStage(stageKey, customText = "") {
-    const message = customText || this.stageGuides[stageKey];
+    const message = customText || this.stageGuides[this.language]?.[stageKey];
     if (!message) return;
     this.speak(message);
   }
 
   welcomeVoice() {
-    this.speak("أهلاً بيك في سكينة، مساحتك الذكية للعقارات. أنا معاك عشان تدور، تقارن، وتحجز بكل سهولة.");
+    this.speak(this.language === "en"
+      ? "Welcome to Sakina. I will guide you through properties, calculators, maps, comparisons, and viewing bookings."
+      : "أهلا بك في سكينة. سأساعدك في تصفح العقارات وحساب الأسعار ومقارنة الوحدات وحجز المعاينة.");
+  }
+
+  setLanguage(language) {
+    this.language = language === "en" ? "en" : "ar";
   }
 
   bindEvents() {
-    this.voiceBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      this.voiceProfileIndex = (this.voiceProfileIndex + 1) % this.voiceProfiles.length;
-      const profile = this.voiceProfiles[this.voiceProfileIndex];
-      this.voiceBtn.textContent = `🎙️ ${profile.label}`;
-      this.speak(`تغيرت نبرة صوتي إلى نبرة ${profile.label}.`);
-    });
-
     this.speakCurrentBtn?.addEventListener("click", (e) => {
       e.stopPropagation();
       if (this.lastText) {

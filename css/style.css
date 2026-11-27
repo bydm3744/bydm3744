@@ -312,6 +312,35 @@ body {
   flex-wrap: wrap;
 }
 
+#voiceWelcomeBtn,
+.robot-controls,
+#robotSpeakCurrentBtn,
+#robotVoiceBtn {
+  display: none !important;
+}
+
+.lang-toggle-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", "Cairo", sans-serif;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.lang-toggle-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  background: rgba(16, 185, 129, 0.14);
+}
+
 .burger-btn {
   display: flex;
   flex-direction: column;
@@ -760,10 +789,101 @@ input, select {
   overflow: hidden;
   margin: 14px 0;
   border: 1px solid var(--border);
-  background:
-    radial-gradient(circle at 30% 35%, rgba(16, 185, 129, 0.16), transparent 40%),
-    radial-gradient(circle at 75% 65%, rgba(59, 130, 246, 0.18), transparent 45%),
-    linear-gradient(145deg, rgba(15, 23, 42, 0.95), rgba(8, 47, 73, 0.85));
+  background: #dce9e1;
+}
+
+.real-map-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  z-index: 1;
+  filter: saturate(0.82) contrast(1.04);
+}
+
+.leaflet-map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  background: #dce9e1;
+}
+
+.map-zoom-controls {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 800;
+  display: grid;
+  gap: 6px;
+}
+
+html[dir="ltr"] .map-zoom-controls {
+  left: auto;
+  right: 12px;
+}
+
+.map-zoom-controls button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font-family: inherit;
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.18);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.map-zoom-controls button:hover {
+  transform: translateY(-2px);
+  background: #ecfdf5;
+}
+
+.selected-map-location {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 800;
+  max-width: calc(100% - 24px);
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(7, 11, 20, 0.82);
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  backdrop-filter: blur(10px);
+}
+
+html[dir="ltr"] .selected-map-location {
+  right: auto;
+  left: 12px;
+}
+
+.map-load-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.map-pins-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.map-pins-layer .map-pin {
+  pointer-events: auto;
+  z-index: 3;
 }
 
 .map-pin {

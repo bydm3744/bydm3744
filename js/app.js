@@ -106,6 +106,166 @@ const AREA_UNITS = {
   qirat: { label: "قيراط", factor: 1 / 175 }
 };
 
+const UI_TRANSLATIONS = {
+  "بوابتك لعقار أقرب لخيالك": "Your gateway to the property you imagine",
+  "الرئيسية": "Home",
+  "العقارات والغرف": "Properties",
+  "الخريطة التفاعلية": "Interactive Map",
+  "الحاسبات": "Calculators",
+  "دليل الموقع": "Website Guide",
+  "الداتا بيز المعزولة": "Property Database",
+  "أهلاً بيك في عالم سكينة": "Welcome to Sakina",
+  "هنا بيتحول البحث عن عقارك إلى تجربة ذكية؛ تدور، تقارن، تحجز، وتسمع كل التفاصيل زي ما تحب.": "Finding your property is now a smarter experience. Search, compare, book, and hear every detail.",
+  "ابدأ الرحلة ✨": "Start the Journey ✨",
+  "حلول عقارية ذكية ومتكاملة": "Smart and Integrated Real Estate Solutions",
+  "المقارنة": "Compare",
+  "قائمة سكينة الشاملة": "Sakina Main Menu",
+  "جميع الأقسام والأدوات والمستطيلات في مكان واحد": "All sections and tools in one place",
+  "الأقسام الرئيسية": "Main Sections",
+  "مستطيلات الوصول السريع": "Quick Access",
+  "القسم النشط حالياً:": "Active section:",
+  "وضع العزل نشط: بيانات الأيقونة المفتوحة فقط هي المفعّلة": "Isolation mode: only the content of the open section is active",
+  "تجربة عقارية تفاعلية باللغة العربية": "An interactive, intelligent real estate experience",
+  "اكتشف مسكنك المثالي في سكينة بجولات داخلية وحسابات دقيقة": "Discover your ideal home with room tours and accurate calculators",
+  "احسب قدرتك الشرائية": "Calculate Your Budget",
+  "استعراض العقارات والغرف": "Browse Properties",
+  "فتح الخريطة المتجاوبة": "Open Interactive Map",
+  "استمع إلى شرح الموقع": "Listen to the Website Guide",
+  "حجز معاينة مجانية": "Book a Free Viewing",
+  "لمحة عن العقارات المعروضة": "Featured Properties",
+  "عرض كل الوحدات ←": "View All Properties →",
+  "‹ السابق": "‹ Previous",
+  "التالي ›": "Next ›",
+  "مواعيد المعاينات والاستشارات المحجوزة": "Booked Viewings and Consultations",
+  "يتم تحديث السجل تلقائياً عند حجز أي معاينة أو استشارة": "The schedule updates automatically after every booking",
+  "+ حجز موعد جديد": "+ Book a New Appointment",
+  "العقارات والشقق والغرف": "Properties and Rooms",
+  "اختر أي وحدة لمشاهدة صور غرفها وتشغيل الجولة الداخلية المتحركة": "Choose a property to view room photos and start the virtual tour",
+  "الكل": "All",
+  "المفضلة": "Favorites",
+  "إخفاء العقارات التي شاهدتها": "Hide Viewed Properties",
+  "ابحث بالاسم أو المنطقة...": "Search by name or area...",
+  "كل أنواع الوحدات": "All Property Types",
+  "شقة": "Apartment",
+  "فيلا": "Villa",
+  "بنتهاوس": "Penthouse",
+  "تاون هاوس": "Townhouse",
+  "دوبلكس": "Duplex",
+  "تجاري / إداري": "Commercial / Office",
+  "كل حالات التسليم": "All Delivery States",
+  "استلام فوري": "Ready to Move",
+  "تحت الإنشاء": "Under Construction",
+  "متر مربع": "Square Meter",
+  "قدم مربع": "Square Foot",
+  "فدان": "Feddan",
+  "قيراط": "Kirat",
+  "الحد الأقصى للسعر:": "Maximum Price:",
+  "حفظ البحث والتنبيه": "Save Search and Alerts",
+  "الترتيب الافتراضي": "Default Order",
+  "الأقل سعراً": "Lowest Price",
+  "الأحدث إضافة": "Recently Added",
+  "الأكبر مساحة": "Largest Area",
+  "العقارات المفضلة": "Favorite Properties",
+  "كل العقارات التي حفظتها للرجوع إليها ومقارنتها لاحقاً.": "All properties saved for later review and comparison.",
+  "استعراض العقارات": "Browse Properties",
+  "الخريطة التفاعلية المتجاوبة مع جميع الشاشات": "Responsive Interactive Property Map",
+  "كل المواقع": "All Locations",
+  "شقق": "Apartments",
+  "فيلات": "Villas",
+  "بنتهاوس": "Penthouses",
+  "تاون هاوس": "Townhouses",
+  "دوبلكس": "Duplexes",
+  "تجاري / إداري": "Commercial / Office",
+  "إظهار كل المواقع": "Show All Locations",
+  "ملء الشاشة": "Full Screen",
+  "اضغط على أي دبوس داخل الخريطة لعرض تفاصيل الوحدة وفتح غرفها أو حجز معاينة.": "Select a map pin to view property details, rooms, or book a viewing.",
+  "حاسبة الأقساط": "Installment Calculator",
+  "العائد الاستثماري والإيجار": "Investment and Rental Return",
+  "التشطيب والفرش": "Finishing and Furnishing",
+  "إيجار أم تمليك؟": "Rent or Buy?",
+  "ملخص خطة السداد": "Payment Plan Summary",
+  "نسخ الملخص": "Copy Summary",
+  "إرسال عبر واتساب": "Send via WhatsApp",
+  "القسط": "Installment",
+  "المتبقي التقديري": "Estimated Remaining",
+  "تحليل العائد الاستثماري (ROI)": "Investment Return Analysis (ROI)",
+  "تقدير تكلفة التشطيب والفرش": "Finishing and Furnishing Cost Estimate",
+  "مقارنة تقديرية للتكلفة": "Estimated Cost Comparison",
+  "دليل استخدام سكينة": "Sakina Website Guide",
+  "إدارة قاعدة البيانات المعزولة (SakinaDB)": "Sakina Property Database",
+  "تصدير JSON": "Export JSON",
+  "استيراد JSON": "Import JSON",
+  "استعادة الافتراضي": "Restore Default",
+  "تفاصيل العقار": "Property Details",
+  "مقارنة الوحدات المختارة": "Compare Selected Properties",
+  "حجز معاينة أو استشارة": "Book a Viewing or Consultation",
+  "العقار": "Property",
+  "الاسم": "Name",
+  "رقم الهاتف": "Phone Number",
+  "نوع الموعد": "Appointment Type",
+  "التاريخ والوقت": "Date and Time",
+  "وقت وطريقة التواصل": "Contact Time and Method",
+  "تأكيد الحجز": "Confirm Booking",
+  "طريقة التقدير": "Calculation Method",
+  "إجمالي الميزانية": "Total Budget",
+  "القسط الشهري المناسب": "Suitable Monthly Installment",
+  "الميزانية المتاحة (ج.م)": "Available Budget (EGP)",
+  "اعرض العقارات المناسبة": "Show Suitable Properties",
+  "التفاصيل والجولة": "Details and Tour",
+  "غرف": "rooms",
+  "غرفة": "room",
+  "السابق": "Previous",
+  "التالي": "Next",
+  "اختيار وحدة جاهزة (اختياري)": "Select a ready property (optional)",
+  "إجمالي سعر العقار (ج.م)": "Total Property Price (EGP)",
+  "نسبة المقدم (%)": "Down Payment (%)",
+  "مدة التقسيط (بالسنوات)": "Installment Period (years)",
+  "دورية السداد": "Payment Frequency",
+  "شهري": "Monthly",
+  "ربع سنوي (كل 3 أشهر)": "Quarterly (every 3 months)",
+  "سنوي": "Annual",
+  "نسبة الفائدة / الزيادة السنوية (%)": "Interest / Annual Increase (%)",
+  "سعر الشراء / الاستثمار (ج.م)": "Purchase / Investment Price (EGP)",
+  "الإيجار الشهري المتوقع (ج.م)": "Expected Monthly Rent (EGP)",
+  "نسبة المصاريف السنوية والصيانة والإشغال (%)": "Annual Expenses, Maintenance and Occupancy (%)",
+  "مساحة الوحدة (م²)": "Unit Area (m²)",
+  "مستوى التشطيب والفرش": "Finishing and Furnishing Level",
+  "الإيجار الشهري الحالي (ج.م)": "Current Monthly Rent (EGP)",
+  "مقدم التمليك (ج.م)": "Ownership Down Payment (EGP)",
+  "القسط الشهري (ج.م)": "Monthly Installment (EGP)",
+  "فترة المقارنة (سنوات)": "Comparison Period (years)",
+  "الرئيسية والتنقل": "Home and Navigation",
+  "البحث والفرز": "Search and Filters",
+  "تفاصيل الوحدة والجولة": "Property Details and Tours",
+  "المفضلة والمقارنة": "Favorites and Comparison",
+  "حفظ البحث والتنبيهات": "Saved Searches and Alerts",
+  "الخريطة التفاعلية": "Interactive Map",
+  "الحاسبات والتخطيط المالي": "Calculators and Financial Planning",
+  "المواعيد والتواصل": "Appointments and Communication",
+  "قاعدة البيانات والإعدادات": "Database and Settings",
+  "تعرف على الأقسام والأدوات، أو استمع إلى شرح صوتي باللغة المختارة.": "Explore the sections and tools, or listen to an audio guide in your selected language.",
+  "تُحمّل بيانات هذا القسم فقط عند فتح أيقونته، وتحفظ التعديلات محلياً في المتصفح مع إمكانية التصدير والاستيراد.": "This section loads only when opened, and changes are saved locally in your browser with import and export support.",
+  "اسم الوحدة / الإعلان": "Property Name / Listing",
+  "المنطقة / المدينة": "Area / City",
+  "المساحة (م²)": "Area (m²)",
+  "عدد الغرف": "Number of Rooms",
+  "السعر (ج.م)": "Price (EGP)",
+  "المعرّف": "ID",
+  "الوحدة": "Property",
+  "الموقع": "Location",
+  "النوع": "Type",
+  "المساحة / الغرف": "Area / Rooms",
+  "السعر": "Price",
+  "التحكم": "Actions",
+  "+ إضافة للقاعدة": "+ Add to Database",
+  "معاينة ميدانية": "On-Site Viewing",
+  "استشارة هاتفية": "Phone Consultation",
+  "صباحاً": "Morning",
+  "مساءً": "Evening",
+  "واتساب فقط": "WhatsApp Only",
+  "اكتب اسمك الكامل": "Enter your full name"
+};
+
 class SakinaApp {
   constructor() {
     this.properties = this.loadProperties();
@@ -146,7 +306,71 @@ class SakinaApp {
     const unitKey = document.getElementById("areaUnitSelect")?.value || "m2";
     const cfg = AREA_UNITS[unitKey] || AREA_UNITS.m2;
     const val = cfg.factor === 1 ? m2 : (m2 * cfg.factor).toFixed(2);
+    if (document.documentElement.lang === "en") {
+      const labels = { m2: "m²", sqft: "sq ft", feddan: "feddan", qirat: "kirat" };
+      return `${val} ${labels[unitKey] || "m²"}`;
+    }
     return `${val} ${cfg.label}`;
+  }
+
+  isEnglish() {
+    return document.documentElement.lang === "en";
+  }
+
+  getPropertyTitle(item) {
+    if (!this.isEnglish()) return item.title;
+    const titles = {
+      "شقة بانوراما بحديقة في العاشر من رمضان": "Panoramic Garden Apartment in 10th of Ramadan",
+      "فيلا مستقلة مودرن في الشيخ زايد": "Modern Independent Villa in Sheikh Zayed",
+      "بنتهاوس بتراس مفتوح في القاهرة الجديدة": "Penthouse with an Open Terrace in New Cairo",
+      "مقر إداري وتجاري متكامل في العاصمة الإدارية": "Integrated Commercial and Administrative Office in the New Capital"
+    };
+    return titles[item.title] || item.title;
+  }
+
+  getPropertyCity(item) {
+    if (!this.isEnglish()) return item.city;
+    const cities = {
+      "العاشر من رمضان — الحي 14": "10th of Ramadan — District 14",
+      "الشيخ زايد — طريق البستان": "Sheikh Zayed — Al-Bostan Road",
+      "القاهرة الجديدة — التجمع الخامس": "New Cairo — Fifth Settlement",
+      "العاصمة الإدارية — محور بن زايد": "New Capital — Bin Zayed Axis"
+    };
+    return cities[item.city] || item.city;
+  }
+
+  getPropertyType(type) {
+    if (!this.isEnglish()) return type;
+    return {
+      "شقة": "Apartment",
+      "فيلا": "Villa",
+      "بنتهاوس": "Penthouse",
+      "تاون هاوس": "Townhouse",
+      "دوبلكس": "Duplex",
+      "تجاري / إداري": "Commercial / Office"
+    }[type] || type;
+  }
+
+  getDelivery(delivery) {
+    if (!this.isEnglish()) return delivery;
+    return delivery === "استلام فوري" ? "Ready to Move" : delivery === "تحت الإنشاء" ? "Under Construction" : delivery;
+  }
+
+  getRoomName(name) {
+    if (!this.isEnglish()) return name;
+    const names = {
+      "الريسبشن الرئيسي": "Main Reception",
+      "غرفة المعيشة": "Living Room",
+      "غرفة النوم الرئيسية": "Main Bedroom",
+      "الواجهة والحديقة": "Facade and Garden",
+      "صالة الاستقبال": "Reception Hall",
+      "التراس والروف": "Terrace and Roof",
+      "الريسبشن": "Reception",
+      "منطقة العمل الرئيسية": "Main Office Area",
+      "غرفة الاجتماعات": "Meeting Room",
+      "الواجهة": "Facade"
+    };
+    return names[name] || name;
   }
 
   init() {
@@ -167,9 +391,30 @@ class SakinaApp {
     this.updateViewportLabel();
     window.addEventListener("resize", () => this.updateViewportLabel());
 
+    const savedLanguage = localStorage.getItem("sakina_language");
+    if (savedLanguage === "en") {
+      document.documentElement.lang = "en";
+      document.documentElement.dir = "ltr";
+      const langBtn = document.getElementById("langToggleBtn");
+      if (langBtn) {
+        langBtn.textContent = "AR";
+        langBtn.title = "Switch to Arabic";
+        langBtn.setAttribute("aria-label", "Switch to Arabic");
+      }
+      window.SakinaRobot.setLanguage("en");
+      this.applyInterfaceLanguage("en");
+    }
+
     document.getElementById("voiceWelcomeBtn")?.addEventListener("click", () => {
       window.SakinaRobot.welcomeVoice();
     });
+
+    window.setTimeout(() => {
+      window.SakinaRobot.setLanguage(document.documentElement.lang === "en" ? "en" : "ar");
+      window.SakinaRobot.welcomeVoice();
+    }, 900);
+
+    this.startFeaturedHomeAutoplay();
   }
 
   bindWelcomeOverlay() {
@@ -247,7 +492,16 @@ class SakinaApp {
     });
 
     const labelEl = document.getElementById("activeSectionLabel");
-    if (labelEl) labelEl.textContent = SECTION_LABELS[sectionKey];
+    if (labelEl) {
+      const englishLabels = {
+        home: "Home", properties: "Properties", favorites: "Favorites",
+        map: "Interactive Map", calculators: "Calculators",
+        guide: "Website Guide", database: "Property Database"
+      };
+      labelEl.textContent = document.documentElement.lang === "en"
+        ? englishLabels[sectionKey]
+        : SECTION_LABELS[sectionKey];
+    }
 
     this.renderSectionData(sectionKey);
     window.SakinaRobot.announceStage(sectionKey);
@@ -275,6 +529,118 @@ class SakinaApp {
     }
   }
 
+  applyInterfaceLanguage(language) {
+    const arabic = language !== "en";
+    const text = arabic ? {
+      "activeSectionLabel": SECTION_LABELS[this.activeSection],
+      "searchInput": "ابحث بالاسم أو المنطقة...",
+      "langToggleBtn": "AR"
+    } : {
+      "activeSectionLabel": ({
+        home: "Home",
+        properties: "Properties",
+        favorites: "Favorites",
+        map: "Interactive Map",
+        calculators: "Calculators",
+        guide: "Website Guide",
+        database: "Property Database"
+      })[this.activeSection],
+      "searchInput": "Search by name or area...",
+      "langToggleBtn": "EN"
+    };
+
+    Object.entries(text).forEach(([id, value]) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (el.tagName === "INPUT") el.placeholder = value;
+      else el.textContent = value;
+    });
+
+    const langBtn = document.getElementById("langToggleBtn");
+    if (langBtn) {
+      langBtn.textContent = arabic ? "AR" : "EN";
+      langBtn.title = arabic ? "Switch to English" : "Switch to Arabic";
+      langBtn.setAttribute("aria-label", langBtn.title);
+    }
+
+    const sectionLabels = arabic ? SECTION_LABELS : {
+      home: "Home",
+      properties: "Properties",
+      favorites: "Favorites",
+      map: "Interactive Map",
+      calculators: "Calculators",
+      guide: "Website Guide",
+      database: "Property Database"
+    };
+    document.querySelectorAll(".drawer-link[data-section]").forEach((link) => {
+      const key = link.getAttribute("data-section");
+      const icons = {
+        home: "🏠", properties: "🏢", favorites: "❤️", map: "🗺️",
+        calculators: "🧮", guide: "📖", database: "🗄️"
+      };
+      link.textContent = `${icons[key] || ""} ${sectionLabels[key] || key}`;
+    });
+
+    const hero = document.querySelector(".hero-box");
+    if (hero) {
+      const tag = hero.querySelector(".hero-tag");
+      const heading = hero.querySelector("h1");
+      const paragraph = hero.querySelector("p");
+      if (arabic) {
+        tag.textContent = "تجربة عقارية تفاعلية باللغة العربية";
+        heading.textContent = "اكتشف مسكنك المثالي في سكينة بجولات داخلية وحسابات دقيقة";
+        paragraph.textContent = "تصفح وحدات حقيقية بمواقع متعددة، تنقل بين الغرف في جولة داخلية، واحسب الأقساط والعائد الاستثماري وتكلفة التشطيب، وتواصل عبر واتساب.";
+      } else {
+        tag.textContent = "A smart, interactive real estate experience";
+        heading.textContent = "Discover your ideal home with immersive room tours and accurate calculators";
+        paragraph.textContent = "Browse real properties, explore rooms through guided tours, calculate installments and investment returns, and contact us through WhatsApp.";
+      }
+    }
+
+    document.querySelectorAll(".robot-bubble-head strong").forEach((el) => {
+      el.textContent = arabic ? "🤖 مساعد سكينة" : "🤖 Sakina Assistant";
+    });
+
+    this.translateVisibleText(language);
+    this.renderSectionData(this.activeSection);
+  }
+
+  translateVisibleText(language) {
+    const reverseTranslations = Object.fromEntries(
+      Object.entries(UI_TRANSLATIONS).map(([arabic, english]) => [english, arabic])
+    );
+
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const textNodes = [];
+    while (walker.nextNode()) textNodes.push(walker.currentNode);
+
+    textNodes.forEach((node) => {
+      if (!node.parentElement || node.parentElement.closest("script, style")) return;
+      const original = node.textContent.trim();
+      if (!original) return;
+      node.textContent = node.textContent.replace(
+        language === "en" ? original : original,
+        language === "en"
+          ? (UI_TRANSLATIONS[original] || original)
+          : (reverseTranslations[original] || original)
+      );
+    });
+
+    document.querySelectorAll("input[placeholder], option").forEach((el) => {
+      if (el.tagName === "OPTION") {
+        const original = el.textContent.trim();
+        el.textContent = language === "en"
+          ? (UI_TRANSLATIONS[original] || original)
+          : (reverseTranslations[original] || original);
+      } else {
+        const original = el.placeholder.trim();
+        el.placeholder = language === "en"
+          ? (UI_TRANSLATIONS[original] || original)
+          : (reverseTranslations[original] || original);
+      }
+    });
+  }
+
   bindTopbarControls() {
     const langBtn = document.getElementById("langToggleBtn");
     langBtn?.addEventListener("click", () => {
@@ -282,12 +648,15 @@ class SakinaApp {
       const isAr = html.lang === "ar";
       html.lang = isAr ? "en" : "ar";
       html.dir = isAr ? "ltr" : "rtl";
-      langBtn.textContent = isAr ? "العربية" : "English";
-      window.SakinaRobot.speak(
-        isAr
-          ? "تمام، فتحنا الموقع بالإنجليزي. ولو حبيت ترجعه عربي دوس على الزر تاني."
-          : "رجعنا الموقع عربي، وأنا مساعدك بالعامية المصرية."
-      );
+      localStorage.setItem("sakina_language", html.lang);
+      langBtn.textContent = isAr ? "AR" : "EN";
+      langBtn.title = isAr ? "Switch to Arabic" : "Switch to English";
+      langBtn.setAttribute("aria-label", langBtn.title);
+      window.SakinaRobot.setLanguage(html.lang);
+      this.applyInterfaceLanguage(html.lang);
+      window.SakinaRobot.speak(isAr
+        ? "The website is now in English."
+        : "تمت إعادة الموقع إلى اللغة العربية.");
     });
 
     document.getElementById("themeToggleBtn")?.addEventListener("click", () => {
@@ -341,21 +710,31 @@ class SakinaApp {
     const isFav = this.favorites.includes(item.id);
     const inCompare = this.compareList.includes(item.id);
     const coverImg = item.roomsTour?.[0]?.img || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80";
+    const title = this.getPropertyTitle(item);
+    const city = this.getPropertyCity(item);
+    const type = this.getPropertyType(item.type);
+    const delivery = this.getDelivery(item.delivery);
+    const roomsLabel = this.isEnglish()
+      ? `${item.rooms} ${item.rooms === 1 ? "room" : "rooms"}`
+      : `${item.rooms} غرف`;
+    const detailsLabel = this.isEnglish() ? "Details and Tour" : "التفاصيل والجولة";
+    const favoriteLabel = this.isEnglish() ? "Favorite" : "المفضلة";
+    const compareLabel = this.isEnglish() ? "Compare" : "مقارنة";
 
     return `
       <article class="prop-card tilt-card ${extraClass}">
         <div class="prop-thumb" style="background-image:url('${coverImg}')">
-          <span class="prop-badge">${item.type} • ${item.delivery}</span>
+          <span class="prop-badge">${type} • ${delivery}</span>
         </div>
         <div class="prop-body">
-          <h3>${item.title}</h3>
-          <div class="prop-meta">📍 ${item.city}</div>
-          <div class="prop-meta">📐 ${this.formatArea(item.area)} • 🛏️ ${item.rooms} غرف</div>
+          <h3>${title}</h3>
+          <div class="prop-meta">📍 ${city}</div>
+          <div class="prop-meta">📐 ${this.formatArea(item.area)} • 🛏️ ${roomsLabel}</div>
           <div class="prop-price">${this.formatPrice(item.price)}</div>
           <div class="prop-actions">
-            <button class="pill-btn glow-btn" onclick="window.SakinaApp.openPropertyDetail('${item.id}')">التفاصيل والجولة</button>
-            <button class="icon-btn" onclick="window.SakinaApp.toggleFavorite('${item.id}')" title="المفضلة">${isFav ? "❤️" : "🤍"}</button>
-            <button class="icon-btn" onclick="window.SakinaApp.toggleCompare('${item.id}')" title="مقارنة">${inCompare ? "✅" : "⚖️"}</button>
+            <button class="pill-btn glow-btn" onclick="window.SakinaApp.openPropertyDetail('${item.id}')">${detailsLabel}</button>
+            <button class="icon-btn" onclick="window.SakinaApp.toggleFavorite('${item.id}')" title="${favoriteLabel}">${isFav ? "❤️" : "🤍"}</button>
+            <button class="icon-btn" onclick="window.SakinaApp.toggleCompare('${item.id}')" title="${compareLabel}">${inCompare ? "✅" : "⚖️"}</button>
           </div>
         </div>
       </article>
@@ -390,6 +769,25 @@ class SakinaApp {
       const button = event.target.closest("[data-featured-index]");
       if (!button) return;
       this.switchFeaturedHome(Number(button.getAttribute("data-featured-index")));
+    });
+  }
+
+  startFeaturedHomeAutoplay() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const carousel = document.querySelector(".featured-property-carousel");
+    let timer = window.setInterval(() => {
+      if (!document.hidden && this.activeSection === "home") {
+        this.stepFeaturedHome(1);
+      }
+    }, 5200);
+
+    carousel?.addEventListener("mouseenter", () => window.clearInterval(timer));
+    carousel?.addEventListener("mouseleave", () => {
+      timer = window.setInterval(() => {
+        if (!document.hidden && this.activeSection === "home") {
+          this.stepFeaturedHome(1);
+        }
+      }, 5200);
     });
   }
 
@@ -457,7 +855,7 @@ class SakinaApp {
     const list = this.getFilteredProperties();
     box.innerHTML = list.length
       ? list.map((p) => this.cardHtml(p)).join("")
-      : `<p class="muted">لا توجد وحدات مطابقة للبحث الحالي.</p>`;
+      : `<p class="muted">${this.isEnglish() ? "No properties match the current search." : "لا توجد وحدات مطابقة للبحث الحالي."}</p>`;
     window.SakinaEffects?.bindTiltCards();
   }
 
@@ -467,7 +865,7 @@ class SakinaApp {
     const favItems = this.properties.filter((p) => this.favorites.includes(p.id));
     box.innerHTML = favItems.length
       ? favItems.map((p) => this.cardHtml(p)).join("")
-      : `<p class="muted">لم تقم بحفظ أي عقار في المفضلة بعد.</p>`;
+      : `<p class="muted">${this.isEnglish() ? "No properties have been saved to favorites yet." : "لم تقم بحفظ أي عقار في المفضلة بعد."}</p>`;
   }
 
   toggleFavorite(id) {
@@ -576,6 +974,7 @@ class SakinaApp {
       } else if (document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
+      window.setTimeout(() => this.realMap?.invalidateSize(), 220);
     });
   }
 
@@ -583,16 +982,83 @@ class SakinaApp {
     const canvas = document.getElementById("interactiveMapCanvas");
     if (!canvas) return;
     const filtered = type === "all" ? this.properties : this.properties.filter((p) => p.type === type);
-    canvas.innerHTML = filtered.map((item) => `
-      <button
-        type="button"
-        class="map-pin"
-        style="top:${item.pin?.top || "45%"};left:${item.pin?.left || "50%"}"
-        onclick="window.SakinaApp.openPropertyDetail('${item.id}')"
-      >
-        📍 ${item.title.split(" ").slice(0, 2).join(" ")} — ${this.formatPrice(item.price)}
-      </button>
-    `).join("");
+    if (!window.L) {
+      canvas.innerHTML = `<p class="muted map-load-error">${this.isEnglish() ? "Map library could not be loaded." : "تعذر تحميل مكتبة الخريطة."}</p>`;
+      return;
+    }
+
+    canvas.innerHTML = `
+      <div id="leafletMap" class="leaflet-map"></div>
+      <div class="map-zoom-controls" aria-label="${this.isEnglish() ? "Map zoom controls" : "أزرار تكبير وتصغير الخريطة"}">
+        <button type="button" id="mapZoomInBtn" title="${this.isEnglish() ? "Zoom in" : "تكبير"}">＋</button>
+        <button type="button" id="mapZoomOutBtn" title="${this.isEnglish() ? "Zoom out" : "تصغير"}">−</button>
+        <button type="button" id="mapResetViewBtn" title="${this.isEnglish() ? "Reset map" : "إعادة الخريطة"}">⌖</button>
+      </div>
+      <div id="selectedMapLocation" class="selected-map-location">${this.isEnglish() ? "Click the map to select a location" : "اضغط على الخريطة لتحديد مكان"}</div>
+    `;
+
+    if (this.realMap) {
+      this.realMap.remove();
+      this.realMap = null;
+    }
+
+    this.realMap = window.L.map("leafletMap", {
+      zoomControl: true,
+      scrollWheelZoom: true
+    }).setView([30.0444, 31.2357], 10);
+
+    window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+      maxZoom: 19
+    }).addTo(this.realMap);
+
+    const locationById = {
+      "SK-101": [30.4241, 31.5611],
+      "SK-102": [30.0161, 31.0114],
+      "SK-103": [30.0141, 31.4003],
+      "SK-104": [30.0199, 31.7196]
+    };
+
+    this.propertyMarkers = [];
+    filtered.forEach((item) => {
+      const coords = locationById[item.id] || [30.0444, 31.2357];
+      const marker = window.L.marker(coords)
+        .addTo(this.realMap)
+        .bindPopup(`
+          <strong>${this.getPropertyTitle(item)}</strong><br>
+          ${this.getPropertyCity(item)}<br>
+          ${this.formatPrice(item.price)}
+        `);
+      marker.on("click", () => this.openPropertyDetail(item.id));
+      this.propertyMarkers.push(marker);
+    });
+
+    this.realMap.on("click", (event) => {
+      const { lat, lng } = event.latlng;
+      if (this.selectedLocationMarker) {
+        this.realMap.removeLayer(this.selectedLocationMarker);
+      }
+      this.selectedLocationMarker = window.L.circleMarker([lat, lng], {
+        radius: 8,
+        color: "#10b981",
+        fillColor: "#34d399",
+        fillOpacity: 0.9,
+        weight: 3
+      }).addTo(this.realMap);
+
+      const selectedLabel = document.getElementById("selectedMapLocation");
+      if (selectedLabel) {
+        selectedLabel.textContent = this.isEnglish()
+          ? `Selected location: ${lat.toFixed(5)}, ${lng.toFixed(5)}`
+          : `المكان المحدد: ${lat.toFixed(5)}، ${lng.toFixed(5)}`;
+      }
+    });
+
+    document.getElementById("mapZoomInBtn")?.addEventListener("click", () => this.realMap.zoomIn());
+    document.getElementById("mapZoomOutBtn")?.addEventListener("click", () => this.realMap.zoomOut());
+    document.getElementById("mapResetViewBtn")?.addEventListener("click", () => this.realMap.setView([30.0444, 31.2357], 10));
+
+    window.setTimeout(() => this.realMap.invalidateSize(), 100);
   }
 
   switchCalcTab(tabKey) {
@@ -654,8 +1120,9 @@ class SakinaApp {
   populateCalcUnitSelect() {
     const sel = document.getElementById("calcUnitSelect");
     if (!sel) return;
-    sel.innerHTML = `<option value="">-- اختر وحدة جاهزة --</option>` +
-      this.properties.map((p) => `<option value="${p.id}">${p.title} (${this.formatPrice(p.price)})</option>`).join("");
+    const placeholder = this.isEnglish() ? "-- Select a ready property --" : "-- اختر وحدة جاهزة --";
+    sel.innerHTML = `<option value="">${placeholder}</option>` +
+      this.properties.map((p) => `<option value="${p.id}">${this.getPropertyTitle(p)} (${this.formatPrice(p.price)})</option>`).join("");
   }
 
   runInstallmentCalc() {
@@ -673,9 +1140,9 @@ class SakinaApp {
     const installmentAmt = count ? totalWithInterest / count : 0;
 
     document.getElementById("instSummary").innerHTML = `
-      <div class="stat-item"><span>المقدم المطلوب</span><strong>${this.formatPrice(downPayment)}</strong></div>
-      <div class="stat-item"><span>إجمالي المبلغ المقسط</span><strong>${this.formatPrice(totalWithInterest)}</strong></div>
-      <div class="stat-item"><span>قيمة القسط التقديري</span><strong>${this.formatPrice(installmentAmt)}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Required Down Payment" : "المقدم المطلوب"}</span><strong>${this.formatPrice(downPayment)}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Total Financed Amount" : "إجمالي المبلغ المقسط"}</span><strong>${this.formatPrice(totalWithInterest)}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Estimated Installment" : "قيمة القسط التقديري"}</span><strong>${this.formatPrice(installmentAmt)}</strong></div>
     `;
 
     const rows = [];
@@ -696,9 +1163,9 @@ class SakinaApp {
     const roiPct = ((netAnnual / price) * 100).toFixed(2);
 
     document.getElementById("roiSummary").innerHTML = `
-      <div class="stat-item"><span>الإيجار السنوي الإجمالي</span><strong>${this.formatPrice(grossAnnual)}</strong></div>
-      <div class="stat-item"><span>صافي العائد السنوي بعد المصاريف</span><strong>${this.formatPrice(netAnnual)}</strong></div>
-      <div class="stat-item"><span>نسبة العائد الاستثماري السنوي</span><strong>${roiPct}%</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Gross Annual Rent" : "الإيجار السنوي الإجمالي"}</span><strong>${this.formatPrice(grossAnnual)}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Net Annual Return After Expenses" : "صافي العائد السنوي بعد المصاريف"}</span><strong>${this.formatPrice(netAnnual)}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Annual Investment Return" : "نسبة العائد الاستثماري السنوي"}</span><strong>${roiPct}%</strong></div>
     `;
   }
 
@@ -714,9 +1181,9 @@ class SakinaApp {
     const total = baseCost + extras;
 
     document.getElementById("finSummary").innerHTML = `
-      <div class="stat-item"><span>تكلفة التشطيب للمساحة</span><strong>${this.formatPrice(baseCost)}</strong></div>
-      <div class="stat-item"><span>الإضافات المختارة</span><strong>${this.formatPrice(extras)}</strong></div>
-      <div class="stat-item"><span>الإجمالي التقديري</span><strong>${this.formatPrice(total)}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Finishing Cost for the Area" : "تكلفة التشطيب للمساحة"}</span><strong>${this.formatPrice(baseCost)}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Selected Extras" : "الإضافات المختارة"}</span><strong>${this.formatPrice(extras)}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Estimated Total" : "الإجمالي التقديري"}</span><strong>${this.formatPrice(total)}</strong></div>
     `;
   }
 
@@ -730,9 +1197,9 @@ class SakinaApp {
     const totalBuy = down + inst * 12 * years;
 
     document.getElementById("rvbSummary").innerHTML = `
-      <div class="stat-item"><span>إجمالي الإيجار خلال ${years} سنوات</span><strong>${this.formatPrice(totalRent)}</strong></div>
-      <div class="stat-item"><span>إجمالي التمليك (مقدم + أقساط)</span><strong>${this.formatPrice(totalBuy)}</strong></div>
-      <div class="stat-item"><span>الفرق التقديري</span><strong>${this.formatPrice(Math.abs(totalBuy - totalRent))}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? `Total Rent over ${years} years` : `إجمالي الإيجار خلال ${years} سنوات`}</span><strong>${this.formatPrice(totalRent)}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Total Ownership Cost (Down Payment + Installments)" : "إجمالي التمليك (مقدم + أقساط)"}</span><strong>${this.formatPrice(totalBuy)}</strong></div>
+      <div class="stat-item"><span>${this.isEnglish() ? "Estimated Difference" : "الفرق التقديري"}</span><strong>${this.formatPrice(Math.abs(totalBuy - totalRent))}</strong></div>
     `;
   }
 
@@ -807,12 +1274,12 @@ class SakinaApp {
     tbody.innerHTML = this.properties.map((p) => `
       <tr>
         <td>${p.id}</td>
-        <td>${p.title}</td>
-        <td>${p.city}</td>
-        <td>${p.type}</td>
-        <td>${p.area} م² / ${p.rooms} غرف</td>
+        <td>${this.getPropertyTitle(p)}</td>
+        <td>${this.getPropertyCity(p)}</td>
+        <td>${this.getPropertyType(p.type)}</td>
+        <td>${p.area} ${this.isEnglish() ? "m²" : "م²"} / ${p.rooms} ${this.isEnglish() ? "rooms" : "غرف"}</td>
         <td>${this.formatPrice(p.price)}</td>
-        <td><button class="pill-btn danger-btn" onclick="window.SakinaApp.deleteDbItem('${p.id}')">حذف</button></td>
+        <td><button class="pill-btn danger-btn" onclick="window.SakinaApp.deleteDbItem('${p.id}')">${this.isEnglish() ? "Delete" : "حذف"}</button></td>
       </tr>
     `).join("");
   }
@@ -835,32 +1302,43 @@ class SakinaApp {
 
     const rooms = item.roomsTour || [];
     const firstRoom = rooms[0] || { name: "الواجهة", img: "", note: "" };
+    const english = this.isEnglish();
+    const firstRoomName = this.getRoomName(firstRoom.name);
+    const tourLabel = english ? "▶ Guided Tour" : "▶ جولة متحركة";
+    const maintenanceLabel = english ? "Maintenance Deposit" : "وديعة الصيانة";
+    const metersLabel = english ? "Utilities" : "عدادات المرافق";
+    const garageLabel = english ? "Garage" : "الجراج";
+    const ownershipLabel = english ? "Ownership Status" : "حالة الملكية";
+    const ownerLabel = english ? "Direct from owner — no commission (verify independently)" : "مالك مباشرة - بدون عمولة (بعد التحقق)";
+    const marketingLabel = english ? "Real Estate Listing" : "تسويق عقاري";
+    const bookingLabel = english ? "Book a Viewing" : "حجز معاينة لهذه الوحدة";
+    const voiceLabel = english ? "🔊 Read Aloud" : "🔊 قراءة صوتية";
 
-    document.getElementById("propModalTitle").textContent = item.title;
+    document.getElementById("propModalTitle").textContent = this.getPropertyTitle(item);
     document.getElementById("propModalBody").innerHTML = `
-      <p class="muted">📍 ${item.city} • ${item.type} • ${item.delivery}</p>
+      <p class="muted">📍 ${this.getPropertyCity(item)} • ${this.getPropertyType(item.type)} • ${this.getDelivery(item.delivery)}</p>
       <div class="prop-price" style="margin:8px 0">${this.formatPrice(item.price)} — ${this.formatArea(item.area)}</div>
 
       <div class="tour-box">
         <div class="room-tabs">
-          ${rooms.map((r, idx) => `<button type="button" class="filter-chip ${idx === 0 ? "active" : ""}" data-room-idx="${idx}">${r.name}</button>`).join("")}
-          <button type="button" class="pill-btn glow-btn" id="toggleTourAnimBtn">▶ جولة متحركة</button>
+          ${rooms.map((r, idx) => `<button type="button" class="filter-chip ${idx === 0 ? "active" : ""}" data-room-idx="${idx}">${this.getRoomName(r.name)}</button>`).join("")}
+          <button type="button" class="pill-btn glow-btn" id="toggleTourAnimBtn">${tourLabel}</button>
         </div>
         <div id="tourStage" class="tour-stage" style="background-image:url('${firstRoom.img}')">
-          <div id="tourCaption" class="tour-caption">${firstRoom.name}: ${firstRoom.note}</div>
+          <div id="tourCaption" class="tour-caption">${firstRoomName}: ${firstRoom.note}</div>
         </div>
       </div>
 
       <div class="summary-stats">
-        <div class="stat-item"><span>وديعة الصيانة</span><strong>${item.maintenance}</strong></div>
-        <div class="stat-item"><span>عدادات المرافق</span><strong>${item.meters}</strong></div>
-        <div class="stat-item"><span>الجراج</span><strong>${item.garage}</strong></div>
-        <div class="stat-item"><span>حالة الملكية</span><strong>${item.directOwner ? "مالك مباشرة - بدون عمولة (بعد التحقق)" : "تسويق عقاري"}</strong></div>
+        <div class="stat-item"><span>${maintenanceLabel}</span><strong>${item.maintenance}</strong></div>
+        <div class="stat-item"><span>${metersLabel}</span><strong>${item.meters}</strong></div>
+        <div class="stat-item"><span>${garageLabel}</span><strong>${item.garage}</strong></div>
+        <div class="stat-item"><span>${ownershipLabel}</span><strong>${item.directOwner ? ownerLabel : marketingLabel}</strong></div>
       </div>
 
       <div class="btn-row" style="margin-top:14px">
-        <button type="button" class="pill-btn glow-btn" data-open-modal="booking">حجز معاينة لهذه الوحدة</button>
-        <button type="button" class="pill-btn" onclick="window.SakinaRobot.speak('${item.title}. سعرها ${item.price} جنيه، ومساحتها ${item.area} متر مربع، ومكانها ${item.city}.')">🔊 قراءة صوتية</button>
+        <button type="button" class="pill-btn glow-btn" data-open-modal="booking">${bookingLabel}</button>
+        <button type="button" class="pill-btn" onclick="window.SakinaRobot.speak('${this.getPropertyTitle(item)}. ${english ? "Price" : "السعر"} ${item.price} ${english ? "EGP" : "جنيه"}، ${english ? "area" : "مساحة"} ${item.area} ${english ? "square meters" : "متر مربع"}، ${english ? "location" : "مكانها"} ${this.getPropertyCity(item)}.')">${voiceLabel}</button>
       </div>
     `;
 
@@ -873,7 +1351,7 @@ class SakinaApp {
         const rm = rooms[Number(btn.getAttribute("data-room-idx"))];
         if (rm && stage && caption) {
           stage.style.backgroundImage = `url('${rm.img}')`;
-          caption.textContent = `${rm.name}: ${rm.note}`;
+          caption.textContent = `${window.SakinaApp.getRoomName(rm.name)}: ${rm.note}`;
         }
       });
     });
@@ -891,7 +1369,7 @@ class SakinaApp {
     if (modalId === "bookingModal") {
       const sel = document.getElementById("bookingPropertySelect");
       if (sel) {
-        sel.innerHTML = this.properties.map((p) => `<option value="${p.title}">${p.title}</option>`).join("");
+        sel.innerHTML = this.properties.map((p) => `<option value="${p.title}">${this.getPropertyTitle(p)}</option>`).join("");
       }
       window.SakinaRobot.announceStage("modal-booking");
     } else if (modalId === "affordabilityModal") {
@@ -907,24 +1385,25 @@ class SakinaApp {
     const items = this.properties.filter((p) => this.compareList.includes(p.id));
     const body = document.getElementById("compareModalBody");
     if (!items.length) {
-      body.innerHTML = `<p class="muted">اختر وحدات من زر الميزان (⚖️) لمقارنتها هنا.</p>`;
+      body.innerHTML = `<p class="muted">${this.isEnglish() ? "Select properties using the compare button (⚖️)." : "اختر وحدات من زر الميزان (⚖️) لمقارنتها هنا."}</p>`;
       return;
     }
+    const english = this.isEnglish();
     body.innerHTML = `
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>البند</th>
-              ${items.map((i) => `<th>${i.title}</th>`).join("")}
+              <th>${english ? "Feature" : "البند"}</th>
+              ${items.map((i) => `<th>${this.getPropertyTitle(i)}</th>`).join("")}
             </tr>
           </thead>
           <tbody>
-            <tr><td>السعر</td>${items.map((i) => `<td>${this.formatPrice(i.price)}</td>`).join("")}</tr>
-            <tr><td>الموقع</td>${items.map((i) => `<td>${i.city}</td>`).join("")}</tr>
-            <tr><td>المساحة</td>${items.map((i) => `<td>${this.formatArea(i.area)}</td>`).join("")}</tr>
-            <tr><td>الغرف</td>${items.map((i) => `<td>${i.rooms}</td>`).join("")}</tr>
-            <tr><td>التسليم</td>${items.map((i) => `<td>${i.delivery}</td>`).join("")}</tr>
+            <tr><td>${english ? "Price" : "السعر"}</td>${items.map((i) => `<td>${this.formatPrice(i.price)}</td>`).join("")}</tr>
+            <tr><td>${english ? "Location" : "الموقع"}</td>${items.map((i) => `<td>${this.getPropertyCity(i)}</td>`).join("")}</tr>
+            <tr><td>${english ? "Area" : "المساحة"}</td>${items.map((i) => `<td>${this.formatArea(i.area)}</td>`).join("")}</tr>
+            <tr><td>${english ? "Rooms" : "الغرف"}</td>${items.map((i) => `<td>${i.rooms}</td>`).join("")}</tr>
+            <tr><td>${english ? "Delivery" : "التسليم"}</td>${items.map((i) => `<td>${this.getDelivery(i.delivery)}</td>`).join("")}</tr>
           </tbody>
         </table>
       </div>
@@ -944,7 +1423,9 @@ class SakinaApp {
     }
 
     document.getElementById("affResultBox").textContent =
-      `الميزانية العقارية التقديرية المناسبة: ${this.formatPrice(estBudget)}`;
+      this.isEnglish()
+        ? `Estimated suitable real estate budget: ${this.formatPrice(estBudget)}`
+        : `الميزانية العقارية التقديرية المناسبة: ${this.formatPrice(estBudget)}`;
     return estBudget;
   }
 
