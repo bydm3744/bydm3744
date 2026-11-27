@@ -153,6 +153,7 @@ class SakinaApp {
     this.bindDrawer();
     this.bindNavigation();
     this.bindFeaturedHomeControls();
+    this.bindWelcomeOverlay();
     this.bindTopbarControls();
     this.bindFilters();
     this.bindMap();
@@ -169,6 +170,30 @@ class SakinaApp {
     document.getElementById("voiceWelcomeBtn")?.addEventListener("click", () => {
       window.SakinaRobot.welcomeVoice();
     });
+  }
+
+  bindWelcomeOverlay() {
+    const overlay = document.getElementById("welcomeOverlay");
+    const enterBtn = document.getElementById("welcomeEnterBtn");
+    if (!overlay || !enterBtn) return;
+
+    const closeOverlay = () => {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      sessionStorage.setItem("sakina_welcome_seen", "true");
+    };
+
+    enterBtn.addEventListener("click", () => {
+      closeOverlay();
+      window.SakinaRobot.welcomeVoice();
+    });
+
+    if (!sessionStorage.getItem("sakina_welcome_seen")) {
+      window.setTimeout(() => {
+        overlay.classList.add("open");
+        overlay.setAttribute("aria-hidden", "false");
+      }, 320);
+    }
   }
 
   bindDrawer() {
