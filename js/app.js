@@ -80,6 +80,27 @@ const DEFAULT_PROPERTIES = [
       { name: "منطقة العمل الرئيسية", img: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=900&q=80", note: "مساحة مرنة للشركات والمكاتب." },
       { name: "غرفة الاجتماعات", img: "https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=900&q=80", note: "عزل صوتي وإضاءة مناسبة للاجتماعات." }
     ]
+  },
+  {
+    id: "SK-105",
+    title: "فيلا سكينة الذكية بتصميم متحرك",
+    city: "القاهرة الجديدة — كمبوند سكينة",
+    type: "فيلا",
+    area: 420,
+    rooms: 6,
+    price: 24500000,
+    delivery: "تحت الإنشاء",
+    directOwner: false,
+    maintenance: "شاملة",
+    meters: "شاملة",
+    garage: "شاملة",
+    pin: { top: "40%", left: "52%" },
+    createdAt: 1731000005,
+    roomsTour: [
+      { name: "الواجهة الرئيسية", img: "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=900&q=80", note: "واجهة مودرن بمواد عصرية وحديقة خاصة." },
+      { name: "الصالة المزدوجة", img: "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=80", note: "مساحة استقبال فاخرة بإطلالة على الحديقة." },
+      { name: "جناح النوم", img: "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=900&q=80", note: "جناح رئيسي واسع بتشطيبات راقية." }
+    ]
   }
 ];
 
@@ -285,7 +306,13 @@ class SakinaApp {
   loadProperties() {
     try {
       const saved = localStorage.getItem("sakina_db_v1");
-      if (saved) return JSON.parse(saved);
+      if (saved) {
+        const savedProperties = JSON.parse(saved);
+        const mergedDefaults = DEFAULT_PROPERTIES.filter(
+          (defaultProperty) => !savedProperties.some((property) => property.id === defaultProperty.id)
+        );
+        return [...savedProperties, ...mergedDefaults];
+      }
     } catch (_) {}
     localStorage.setItem("sakina_db_v1", JSON.stringify(DEFAULT_PROPERTIES));
     return [...DEFAULT_PROPERTIES];
@@ -1319,6 +1346,12 @@ class SakinaApp {
       <p class="muted">📍 ${this.getPropertyCity(item)} • ${this.getPropertyType(item.type)} • ${this.getDelivery(item.delivery)}</p>
       <div class="prop-price" style="margin:8px 0">${this.formatPrice(item.price)} — ${this.formatArea(item.area)}</div>
 
+      ${item.external3DTour ? `
+        <div class="external-3d-tour">
+          <div id="sakeena-3d-house" aria-label="${english ? "3D house view" : "عرض المنزل"}" role="img"></div>
+        </div>
+      ` : ""}
+
       <div class="tour-box">
         <div class="room-tabs">
           ${rooms.map((r, idx) => `<button type="button" class="filter-chip ${idx === 0 ? "active" : ""}" data-room-idx="${idx}">${this.getRoomName(r.name)}</button>`).join("")}
@@ -1337,7 +1370,7 @@ class SakinaApp {
       </div>
 
       <div class="btn-row" style="margin-top:14px">
-        <button type="button" class="pill-btn glow-btn" data-open-modal="booking">${bookingLabel}</button>
+        <button type="button" class="pill-btn glow-btn" data-open-modal="booking" data-property-id="${item.id}">${bookingLabel}</button>
         <button type="button" class="pill-btn" onclick="window.SakinaRobot.speak('${this.getPropertyTitle(item)}. ${english ? "Price" : "السعر"} ${item.price} ${english ? "EGP" : "جنيه"}، ${english ? "area" : "مساحة"} ${item.area} ${english ? "square meters" : "متر مربع"}، ${english ? "location" : "مكانها"} ${this.getPropertyCity(item)}.')">${voiceLabel}</button>
       </div>
     `;
@@ -1364,12 +1397,15 @@ class SakinaApp {
     window.SakinaRobot.announceStage("modal-property");
   }
 
-  openModal(modalId) {
+  openModal(modalId, propertyId = null) {
     document.getElementById(modalId)?.classList.add("open");
     if (modalId === "bookingModal") {
       const sel = document.getElementById("bookingPropertySelect");
       if (sel) {
-        sel.innerHTML = this.properties.map((p) => `<option value="${p.title}">${this.getPropertyTitle(p)}</option>`).join("");
+        sel.innerHTML = this.properties.map((p) => `<option value="${p.id}">${this.getPropertyTitle(p)}</option>`).join("");
+        if (propertyId && this.properties.some((p) => p.id === propertyId)) {
+          sel.value = propertyId;
+        }
       }
       window.SakinaRobot.announceStage("modal-booking");
     } else if (modalId === "affordabilityModal") {
@@ -1430,12 +1466,14 @@ class SakinaApp {
   }
 
   bindModals() {
-    document.querySelectorAll("[data-open-modal]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const key = btn.getAttribute("data-open-modal");
-        if (key === "affordability") this.openModal("affordabilityModal");
-        if (key === "booking") this.openModal("bookingModal");
-      });
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-open-modal]");
+      if (!btn) return;
+      const key = btn.getAttribute("data-open-modal");
+      if (key === "affordability") this.openModal("affordabilityModal");
+      if (key === "booking") {
+        this.openModal("bookingModal", btn.getAttribute("data-property-id"));
+      }
     });
 
     document.getElementById("openCompareModalBtn")?.addEventListener("click", () => {
@@ -1472,8 +1510,10 @@ class SakinaApp {
 
     document.getElementById("bookingForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      const propertySelect = document.getElementById("bookingPropertySelect");
+      const selectedProperty = this.properties.find((p) => p.id === propertySelect?.value);
       const booking = {
-        property: document.getElementById("bookingPropertySelect").value,
+        property: selectedProperty ? this.getPropertyTitle(selectedProperty) : propertySelect?.value || "",
         name: document.getElementById("bookingName").value.trim(),
         phone: document.getElementById("bookingPhone").value.trim(),
         type: document.getElementById("bookingType").value,

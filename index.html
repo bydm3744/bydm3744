@@ -144,6 +144,8 @@
         </div>
       </div>
 
+      <div id="sakeena-3d-house" data-property-id="SK-105" aria-label="عرض العقار ثلاثي الأبعاد" role="button" tabindex="0"></div>
+
       <div class="panel-card tilt-card">
         <div class="panel-header">
           <h2>لمحة عن العقارات المعروضة</h2>
@@ -637,8 +639,8 @@
 
   <!-- الروبوت المرشد والشات بوت العائم + زر واتساب -->
   <div class="floating-dock">
-    <a id="whatsappFloatBtn" class="wa-float-btn" href="https://wa.me/201000000000" target="_blank" rel="noopener">
-      💬 واتساب
+    <a id="whatsappFloatBtn" class="wa-float-btn" href="https://wa.me/201000000000" target="_blank" rel="noopener" aria-label="واتساب" title="واتساب">
+      💬
     </a>
 
     <div class="robot-wrapper">
@@ -648,6 +650,7 @@
           <div class="robot-controls">
             <button id="robotVoiceBtn" type="button" class="mini-speak-btn" title="تغيير نبرة صوت المساعد">🎙️ الصوت</button>
             <button id="robotSpeakCurrentBtn" type="button" class="mini-speak-btn">🔊 اشرح</button>
+            <button id="robotStopVoiceBtn" type="button" class="mini-speak-btn" title="إيقاف الصوت">⏹️ إيقاف</button>
           </div>
         </div>
         <p id="robotSpeechText">أهلاً بيك يا فندم! أنا مساعد سكينة، وهشرحلك كل قسم بتدوس عليه بالعامية.</p>
@@ -682,6 +685,7 @@
   <script src="js/effects.js"></script>
   <script src="js/robot-guide.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script type="module" src="house-animation.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
