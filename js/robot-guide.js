@@ -4,8 +4,23 @@ class SakinaRobotGuide {
     this.avatarBtn = document.getElementById("robotAvatarBtn");
     this.speakCurrentBtn = document.getElementById("robotSpeakCurrentBtn");
     this.voiceBtn = document.getElementById("robotVoiceBtn");
+    this.stopVoiceBtn = document.getElementById("robotStopVoiceBtn");
     this.lastText = "";
     this.language = document.documentElement.lang === "en" ? "en" : "ar";
+    this.voiceConfig = {
+      rate: 0.88,
+      pitch: 0.96,
+      volume: 1,
+      preferredVoices: [
+        "Microsoft Salma Online (Natural) - Arabic (Egypt)",
+        "Microsoft Hoda",
+        "Microsoft Naayf",
+        "Google العربية",
+        "ar-EG",
+        "ar-SA",
+        "ar"
+      ]
+    };
 
     this.stageGuides = {
       ar: {
@@ -74,24 +89,67 @@ class SakinaRobotGuide {
 
     if ("speechSynthesis" in window) {
       window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = this.language === "en" ? "en-US" : "ar-EG";
-      utter.rate = this.language === "en" ? 0.94 : 0.88;
-      utter.pitch = 1;
-      const voices = window.speechSynthesis.getVoices();
-      const langPrefix = this.language === "en" ? "en-" : "ar";
-      const matchingVoice = voices.find((voice) => {
-        const name = voice.name.toLowerCase();
-        return voice.lang.toLowerCase().startsWith(langPrefix) &&
-          (name.includes("natural") || name.includes("zira") || name.includes("samantha") || name.includes("google"));
-      }) || voices.find((voice) => voice.lang.toLowerCase().startsWith(langPrefix))
-        || voices.find((voice) => voice.lang.toLowerCase().startsWith(langPrefix.split("-")[0]));
+      const cleanText = this.prepareText(text);
+      if (!cleanText) return;
+
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      const matchingVoice = this.pickVoice();
+      utter.lang = matchingVoice?.lang || (this.language === "en" ? "en-US" : "ar-EG");
+      utter.rate = this.language === "en" ? 0.94 : this.voiceConfig.rate;
+      utter.pitch = this.language === "en" ? 1 : this.voiceConfig.pitch;
+      utter.volume = this.voiceConfig.volume;
       if (matchingVoice) utter.voice = matchingVoice;
       utter.onstart = () => this.avatarBtn?.classList.add("speaking");
       utter.onend = () => this.avatarBtn?.classList.remove("speaking");
       utter.onerror = () => this.avatarBtn?.classList.remove("speaking");
       window.speechSynthesis.speak(utter);
     }
+  }
+
+  prepareText(rawText) {
+    return String(rawText || "")
+      .replace(/[\u{1F300}-\u{1FAFF}#*•~_]/gu, " ")
+      .replace(/\bم²\b/g, " متر مربع ")
+      .replace(/\bم2\b/g, " متر مربع ")
+      .replace(/\bج\.م\b/g, " جنيه مصري ")
+      .replace(/\bر\.س\b/g, " ريال سعودي ")
+      .replace(/\bد\.إ\b/g, " درهم إماراتي ")
+      .replace(/\bتشطيب\s+سوبر\s+لوكس\b/g, "تشطيب سوبر لوكس")
+      .replace(/،/g, "، ")
+      .replace(/\s+/g, " ")
+      .trim();
+  }
+
+  pickVoice() {
+    if (!("speechSynthesis" in window)) return null;
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices?.length) return null;
+
+    if (this.language === "ar") {
+      for (const target of this.voiceConfig.preferredVoices) {
+        const voice = voices.find((item) => {
+          const name = item.name.toLowerCase();
+          const lang = item.lang.toLowerCase();
+          return name.includes(target.toLowerCase()) || lang.includes(target.toLowerCase());
+        });
+        if (voice) return voice;
+      }
+      return voices.find((voice) => voice.lang.toLowerCase().startsWith("ar")) || null;
+    }
+
+    const englishVoice = voices.find((voice) => {
+      const name = voice.name.toLowerCase();
+      return voice.lang.toLowerCase().startsWith("en") &&
+        (name.includes("natural") || name.includes("zira") || name.includes("samantha") || name.includes("google"));
+    });
+    return englishVoice || voices.find((voice) => voice.lang.toLowerCase().startsWith("en")) || null;
+  }
+
+  stopSpeech() {
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.cancel();
+    }
+    this.avatarBtn?.classList.remove("speaking");
   }
 
   announceStage(stageKey, customText = "") {
@@ -119,6 +177,13 @@ class SakinaRobotGuide {
         this.welcomeVoice();
       }
     });
+    this.stopVoiceBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      this.stopSpeech();
+    });
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => this.pickVoice();
+    }
   }
 }
 
