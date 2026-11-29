@@ -830,6 +830,16 @@ input, select {
   padding-top: 10px;
 }
 
+.property-whatsapp {
+  display: inline-grid;
+  place-items: center;
+  text-decoration: none;
+  background: #16a34a;
+  color: #fff;
+  border-color: #16a34a;
+  box-shadow: 0 6px 18px rgba(22, 163, 74, 0.28);
+}
+
 .interactive-map {
   position: relative;
   height: 390px;
@@ -1218,20 +1228,6 @@ th, td {
 html[dir="ltr"] .floating-dock {
   left: auto;
   right: 18px;
-}
-
-.wa-float-btn {
-  text-decoration: none;
-  background: #16a34a;
-  color: #fff;
-  width: 54px;
-  height: 54px;
-  padding: 0;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  font-size: 1.35rem;
-  box-shadow: 0 8px 24px rgba(22, 163, 74, 0.4);
 }
 
 .robot-wrapper {

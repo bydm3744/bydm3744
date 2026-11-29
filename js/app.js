@@ -747,6 +747,12 @@ class SakinaApp {
     const detailsLabel = this.isEnglish() ? "Details and Tour" : "التفاصيل والجولة";
     const favoriteLabel = this.isEnglish() ? "Favorite" : "المفضلة";
     const compareLabel = this.isEnglish() ? "Compare" : "مقارنة";
+    const whatsappLabel = this.isEnglish() ? "WhatsApp" : "واتساب";
+    const whatsappText = encodeURIComponent(
+      this.isEnglish()
+        ? `Hello, I am interested in ${title}`
+        : `مرحباً، أنا مهتم بالعقار: ${title}`
+    );
 
     return `
       <article class="prop-card tilt-card ${extraClass}">
@@ -762,6 +768,7 @@ class SakinaApp {
             <button class="pill-btn glow-btn" onclick="window.SakinaApp.openPropertyDetail('${item.id}')">${detailsLabel}</button>
             <button class="icon-btn" onclick="window.SakinaApp.toggleFavorite('${item.id}')" title="${favoriteLabel}">${isFav ? "❤️" : "🤍"}</button>
             <button class="icon-btn" onclick="window.SakinaApp.toggleCompare('${item.id}')" title="${compareLabel}">${inCompare ? "✅" : "⚖️"}</button>
+            <a class="icon-btn property-whatsapp" href="https://wa.me/201000000000?text=${whatsappText}" target="_blank" rel="noopener" aria-label="${whatsappLabel}" title="${whatsappLabel}">💬</a>
           </div>
         </div>
       </article>
@@ -1371,6 +1378,7 @@ class SakinaApp {
 
       <div class="btn-row" style="margin-top:14px">
         <button type="button" class="pill-btn glow-btn" data-open-modal="booking" data-property-id="${item.id}">${bookingLabel}</button>
+        <a class="pill-btn property-whatsapp" href="https://wa.me/201000000000?text=${encodeURIComponent(`${english ? "Hello, I am interested in" : "مرحباً، أنا مهتم بالعقار:"} ${this.getPropertyTitle(item)}`)}" target="_blank" rel="noopener">${english ? "💬 WhatsApp" : "💬 واتساب"}</a>
         <button type="button" class="pill-btn" onclick="window.SakinaRobot.speak('${this.getPropertyTitle(item)}. ${english ? "Price" : "السعر"} ${item.price} ${english ? "EGP" : "جنيه"}، ${english ? "area" : "مساحة"} ${item.area} ${english ? "square meters" : "متر مربع"}، ${english ? "location" : "مكانها"} ${this.getPropertyCity(item)}.')">${voiceLabel}</button>
       </div>
     `;
