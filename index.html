@@ -69,9 +69,6 @@
       </div>
 
       <div class="topbar-actions">
-        <button id="authBtn" class="pill-btn glow-btn" type="button">
-          تسجيل الدخول
-        </button>
         <button id="hamidMuteBtn" class="icon-btn" type="button" title="كتم صوت Hamid" aria-label="كتم صوت Hamid">🔊</button>
         <button id="themeToggleBtn" class="icon-btn" type="button" title="تبديل الوضع النهاري والليلي" aria-label="تبديل الوضع النهاري والليلي">
           🌓
@@ -634,58 +631,6 @@
       </div>
     </section>
   </main>
-
-  <!-- نافذة تسجيل الدخول وإنشاء الحساب -->
-  <div id="authModal" class="modal-backdrop" aria-hidden="true">
-    <div class="modal-card auth-card">
-      <div class="modal-header">
-        <h3 id="authModalTitle">تسجيل الدخول</h3>
-        <button class="close-modal-btn" type="button" aria-label="إغلاق">✕</button>
-      </div>
-      <div class="auth-tabs" role="tablist">
-        <button id="loginTab" type="button" class="auth-tab active" data-auth-tab="login">تسجيل الدخول</button>
-        <button id="signupTab" type="button" class="auth-tab" data-auth-tab="signup">إنشاء حساب</button>
-      </div>
-      <form id="loginForm" class="modal-form auth-form">
-        <label>البريد الإلكتروني أو اسم المستخدم
-          <input id="loginEmail" type="text" autocomplete="username" required placeholder="البريد الإلكتروني أو اسم المستخدم" />
-        </label>
-        <label>كلمة المرور
-          <input id="loginPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="••••••••" />
-        </label>
-        <label class="checkbox-row">
-          <input id="rememberLogin" type="checkbox" checked />
-          <span>حفظ تسجيل الدخول على هذا الجهاز</span>
-        </label>
-        <p id="loginError" class="auth-error" role="alert"></p>
-        <button type="submit" class="pill-btn glow-btn">دخول</button>
-      </form>
-      <form id="signupForm" class="modal-form auth-form" hidden>
-        <label>الاسم
-          <input id="signupName" type="text" autocomplete="name" required placeholder="اسمك الكامل" />
-        </label>
-        <label>البريد الإلكتروني (اختياري)
-          <input id="signupEmail" type="email" autocomplete="email" placeholder="example@email.com" />
-        </label>
-        <label>اسم المستخدم (اختياري)
-          <input id="signupUsername" type="text" autocomplete="username" placeholder="اسم المستخدم" />
-        </label>
-        <label>كلمة المرور
-          <input id="signupPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="٦ أحرف على الأقل" />
-        </label>
-        <p id="signupError" class="auth-error" role="alert"></p>
-        <button type="submit" class="pill-btn glow-btn">إنشاء حساب</button>
-      </form>
-      <div id="accountPanel" class="account-panel" hidden>
-        <div class="account-avatar" id="accountAvatar">س</div>
-        <div>
-          <strong id="accountName"></strong>
-          <p id="accountEmail" class="muted"></p>
-        </div>
-        <button id="logoutBtn" type="button" class="pill-btn danger-btn">تسجيل الخروج</button>
-      </div>
-    </div>
-  </div>
 
   <!-- نافذة تفاصيل العقار والجولة الداخلية -->
   <div id="propertyModal" class="modal-backdrop" aria-hidden="true">
