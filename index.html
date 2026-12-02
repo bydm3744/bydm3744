@@ -23,15 +23,25 @@
   </div>
 
   <div id="welcomeOverlay" class="welcome-overlay" aria-hidden="true">
-    <div class="welcome-orbit" aria-hidden="true">
-      <span></span><span></span><span></span>
-    </div>
-    <div class="welcome-card">
-      <div class="welcome-badge">SAKINA</div>
-      <p class="welcome-kicker">بوابتك لعقار أقرب لخيالك</p>
-      <h2>أهلاً بيك في عالم سكينة</h2>
-      <p>هنا بيتحول البحث عن عقارك إلى تجربة ذكية؛ تدور، تقارن، تحجز، وتسمع كل التفاصيل زي ما تحب.</p>
-      <button id="welcomeEnterBtn" type="button" class="pill-btn glow-btn">ابدأ الرحلة ✨</button>
+    <div class="welcome-film">
+      <div class="film-flare" aria-hidden="true"></div>
+      <div class="film-house" aria-hidden="true">
+        <div class="film-house-roof"></div>
+        <div class="film-house-main">
+          <span class="film-window"></span>
+          <span class="film-window"></span>
+          <span class="film-window"></span>
+          <span class="film-window"></span>
+          <span class="film-door"></span>
+        </div>
+        <div class="film-house-glow"></div>
+      </div>
+      <div class="film-brand">
+        <span class="film-brand-kicker">SAKINA REAL ESTATE</span>
+        <h1>سكينة</h1>
+        <p>عقارك الأقرب لحياتك</p>
+      </div>
+      <button id="welcomeEnterBtn" type="button" class="film-enter-btn">دخول الموقع</button>
     </div>
   </div>
 
@@ -718,14 +728,14 @@
     <div class="robot-wrapper">
       <div id="robotSpeechBubble" class="robot-bubble">
         <div class="robot-bubble-head">
-          <strong>🤖 مساعد سكينة</strong>
+        <strong>مساعد سكينة الصوتي</strong>
           <div class="robot-controls">
-            <button id="robotVoiceBtn" type="button" class="mini-speak-btn" title="تغيير نبرة صوت المساعد">🎙️ الصوت</button>
+            <button id="robotVoiceBtn" type="button" class="mini-speak-btn" title="تغيير الصوت الطبيعي للمساعد">🎙️ صوت طبيعي</button>
             <button id="robotSpeakCurrentBtn" type="button" class="mini-speak-btn">🔊 اشرح</button>
             <button id="robotStopVoiceBtn" type="button" class="mini-speak-btn" title="إيقاف الصوت">⏹️ إيقاف</button>
           </div>
         </div>
-        <p id="robotSpeechText">أهلاً بيك يا فندم! أنا مساعد سكينة، وهشرحلك كل قسم بتدوس عليه بالعامية.</p>
+        <p id="robotSpeechText">أهلاً بيك! أنا مساعد سكينة، وهشرحلك كل قسم بسهولة وبالعامية المصرية.</p>
       </div>
 
       <button id="robotAvatarBtn" class="robot-avatar" type="button" aria-label="مساعد سكينة">
@@ -739,7 +749,7 @@
   <!-- نافذة الشات بوت التفاعلي -->
   <div id="chatWidget" class="chat-widget" aria-hidden="true">
     <div class="chat-header">
-      <strong>🤖 مساعد سكينة</strong>
+      <strong>مساعد سكينة الصوتي</strong>
       <button id="closeChatBtn" type="button">✕</button>
     </div>
     <div class="chat-quick-chips">

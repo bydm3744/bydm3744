@@ -478,6 +478,7 @@ class SakinaApp {
       window.setTimeout(() => {
         overlay.classList.add("open");
         overlay.setAttribute("aria-hidden", "false");
+        window.setTimeout(closeOverlay, 5200);
       }, 320);
     }
   }
@@ -695,7 +696,7 @@ class SakinaApp {
     }
 
     document.querySelectorAll(".robot-bubble-head strong").forEach((el) => {
-      el.textContent = arabic ? "🤖 مساعد سكينة" : "🤖 Sakina Assistant";
+      el.textContent = arabic ? "مساعد سكينة الصوتي" : "Sakina Voice Assistant";
     });
 
     this.translateVisibleText(language);

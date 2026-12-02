@@ -7,13 +7,19 @@ class SakinaRobotGuide {
     this.stopVoiceBtn = document.getElementById("robotStopVoiceBtn");
     this.lastText = "";
     this.language = document.documentElement.lang === "en" ? "en" : "ar";
+    this.selectedVoiceName = "";
+    this.availableVoices = [];
     this.voiceConfig = {
-      rate: 0.92,
-      pitch: 1,
+      rate: 0.82,
+      pitch: 1.0,
       volume: 1,
       preferredVoices: {
         ar: [
           "Microsoft Salma Online (Natural) - Arabic (Egypt)",
+          "Microsoft Hoda Online (Natural) - Arabic (Egypt)",
+          "Microsoft Hoda",
+          "Microsoft Naayf",
+          "Hoda",
           "Google العربية",
           "Google Arabic"
         ],
@@ -100,7 +106,7 @@ class SakinaRobotGuide {
       const utter = new SpeechSynthesisUtterance(cleanText);
       const matchingVoice = this.pickVoice();
       utter.lang = matchingVoice?.lang || (this.language === "en" ? "en-US" : "ar-EG");
-      utter.rate = this.language === "en" ? 0.96 : this.voiceConfig.rate;
+      utter.rate = this.language === "en" ? 0.9 : this.voiceConfig.rate;
       utter.pitch = this.voiceConfig.pitch;
       utter.volume = this.voiceConfig.volume;
       if (matchingVoice) utter.voice = matchingVoice;
@@ -114,7 +120,9 @@ class SakinaRobotGuide {
   prepareText(rawText) {
     const text = String(rawText || "")
       .replace(/[\u{1F300}-\u{1FAFF}#*•~_]/gu, " ")
-      .replace(/تشطيب\s+سوبر\s+لوكس/g, "تشطيب سوبر لوكس");
+      .replace(/تشطيب\s+سوبر\s+لوكس/g, "تشطيب سوبر لوكس")
+      .replace(/مساعد\s+سكينة/g, "سكينة")
+      .replace(/الربوت/g, "المساعد");
     const spokenText = this.language === "en"
       ? text
         .replace(/ج\.م/g, " Egyptian pounds ")
@@ -133,6 +141,13 @@ class SakinaRobotGuide {
         .replace(/د\.إ/g, " درهم إماراتي ")
         .replace(/\$/g, " دولار أمريكي ")
         .replace(/\bEGP\b/gi, " جنيه مصري ")
+        .replace(/هتلاقي/g, "هتلاقِي")
+        .replace(/هتعرف/g, "هتعرَف")
+        .replace(/هتقدر/g, "هتقدَر")
+        .replace(/وهعرضلك/g, "وهأعرضلك")
+        .replace(/دوس/g, "اضغط")
+        .replace(/علشان/g, "عشان")
+        .replace(/دي/g, "هذه")
         .replace(/،/g, "، ");
     return spokenText
       .replace(/\s+([،,])/g, "$1")
@@ -144,7 +159,12 @@ class SakinaRobotGuide {
     if (!("speechSynthesis" in window)) return null;
     const voices = window.speechSynthesis.getVoices();
     if (!voices?.length) return null;
+    this.availableVoices = voices;
     const language = this.language === "en" ? "en" : "ar";
+    if (this.selectedVoiceName) {
+      const selected = voices.find((voice) => voice.name === this.selectedVoiceName);
+      if (selected && selected.lang.toLowerCase().startsWith(language)) return selected;
+    }
     const preferredNames = this.voiceConfig.preferredVoices[language]
       .map((name) => name.toLowerCase());
     const languagePrefix = language === "en" ? "en" : "ar";
@@ -182,6 +202,34 @@ class SakinaRobotGuide {
     this.avatarBtn?.classList.remove("speaking");
   }
 
+  cycleVoice() {
+    if (!("speechSynthesis" in window)) return;
+    const voices = window.speechSynthesis.getVoices();
+    const language = this.language === "en" ? "en" : "ar";
+    const matchingVoices = voices.filter((voice) =>
+      voice.lang.toLowerCase().startsWith(language)
+    );
+    if (!matchingVoices.length) {
+      this.lastText && this.speak(this.lastText);
+      return;
+    }
+
+    const naturalVoices = matchingVoices.filter((voice) =>
+      /natural|online|neural|premium|enhanced/i.test(voice.name)
+    );
+    const options = naturalVoices.length ? naturalVoices : matchingVoices;
+    const currentIndex = options.findIndex((voice) => voice.name === this.selectedVoiceName);
+    const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % options.length : 0;
+    this.selectedVoiceName = options[nextIndex].name;
+
+    const voiceLabel = options[nextIndex].name.replace(/\s*\(.*?\)\s*/g, " ").trim();
+    if (this.bubbleText) {
+      this.bubbleText.textContent = this.language === "en"
+        ? `Voice changed to ${voiceLabel}`
+        : `تم اختيار الصوت الطبيعي: ${voiceLabel}`;
+    }
+  }
+
   announceStage(stageKey, customText = "") {
     const message = customText || this.stageGuides[this.language]?.[stageKey];
     if (!message) return;
@@ -196,9 +244,14 @@ class SakinaRobotGuide {
 
   setLanguage(language) {
     this.language = language === "en" ? "en" : "ar";
+    this.selectedVoiceName = "";
   }
 
   bindEvents() {
+    this.voiceBtn?.addEventListener("click", (e) => {
+      e.stopPropagation();
+      this.cycleVoice();
+    });
     this.speakCurrentBtn?.addEventListener("click", (e) => {
       e.stopPropagation();
       if (this.lastText) {

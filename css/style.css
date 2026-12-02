@@ -68,16 +68,219 @@ body {
   display: grid;
   place-items: center;
   padding: 20px;
-  background: rgba(3, 7, 18, 0.76);
-  backdrop-filter: blur(18px);
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 56%, rgba(16, 185, 129, 0.16), transparent 21%),
+    linear-gradient(135deg, #06111f 0%, #102738 52%, #07111d 100%);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.45s ease, visibility 0.45s ease;
+  transition: opacity 0.7s ease, visibility 0.7s ease;
 }
 
 .welcome-overlay.open {
   opacity: 1;
   visibility: visible;
+}
+
+@media (max-width: 600px) {
+  .welcome-film {
+    width: 100%;
+    height: min(560px, 82vh);
+  }
+
+  .film-house {
+    transform: scale(0.78);
+  }
+
+  .film-brand {
+    margin-top: 290px;
+  }
+
+  .film-brand h1 {
+    font-size: clamp(3.6rem, 18vw, 5.2rem);
+  }
+}
+
+.welcome-film {
+  position: relative;
+  width: min(920px, 94vw);
+  height: min(620px, 86vh);
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  perspective: 900px;
+}
+
+.welcome-overlay.open .welcome-film {
+  animation: filmExit 5s 0s cubic-bezier(0.7, 0, 0.3, 1) both;
+}
+
+.film-flare {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(94, 234, 212, 0.9), rgba(16, 185, 129, 0.2) 38%, transparent 70%);
+  filter: blur(8px);
+  opacity: 0;
+  animation: flareIn 5s ease both;
+}
+
+.film-house {
+  position: absolute;
+  width: 240px;
+  height: 290px;
+  transform-style: preserve-3d;
+  opacity: 0;
+  animation: houseReveal 5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.film-house-main {
+  position: absolute;
+  left: 45px;
+  bottom: 20px;
+  width: 150px;
+  height: 150px;
+  display: grid;
+  grid-template-columns: repeat(2, 34px);
+  grid-auto-rows: 34px;
+  justify-content: center;
+  align-content: start;
+  gap: 18px;
+  padding-top: 28px;
+  border: 3px solid rgba(226, 196, 137, 0.95);
+  background: linear-gradient(135deg, #9b7a45, #d4bd86);
+  box-shadow:
+    0 25px 60px rgba(0, 0, 0, 0.48),
+    0 0 35px rgba(226, 196, 137, 0.22),
+    inset 0 0 28px rgba(255, 244, 196, 0.18);
+  transform: rotateY(-12deg);
+}
+
+.film-house-main::before,
+.film-house-main::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.film-house-main::before {
+  right: -28px;
+  top: 15px;
+  width: 28px;
+  height: 132px;
+  background: linear-gradient(135deg, #78603a, #bca268);
+  border: 3px solid rgba(226, 196, 137, 0.75);
+  transform: skewY(-24deg);
+  transform-origin: left top;
+}
+
+.film-house-main::after {
+  left: 14px;
+  right: -14px;
+  bottom: -24px;
+  height: 24px;
+  background: #80633b;
+  clip-path: polygon(12% 0, 100% 0, 88% 100%, 0 100%);
+}
+
+.film-house-roof {
+  position: absolute;
+  z-index: 2;
+  left: 24px;
+  top: 74px;
+  width: 192px;
+  height: 86px;
+  clip-path: polygon(50% 0, 100% 70%, 91% 100%, 50% 42%, 9% 100%, 0 70%);
+  background: linear-gradient(135deg, #f2d79c, #9d7540);
+  filter: drop-shadow(0 14px 12px rgba(0, 0, 0, 0.38));
+  transform-origin: 50% 100%;
+  animation: roofBuild 5s ease both;
+}
+
+.film-window {
+  position: relative;
+  z-index: 3;
+  display: block;
+  border: 3px solid #6b5635;
+  background: linear-gradient(135deg, #6ee7f3, #1e6174);
+  box-shadow: inset 0 0 12px rgba(255, 255, 255, 0.38), 0 0 12px rgba(94, 234, 212, 0.42);
+  animation: windowsGlow 5s 1.05s ease both;
+}
+
+.film-door {
+  position: absolute;
+  left: 56px;
+  bottom: -3px;
+  width: 38px;
+  height: 58px;
+  border: 3px solid #d3b877;
+  background: linear-gradient(90deg, #183442, #274f5b);
+}
+
+.film-house-glow {
+  position: absolute;
+  left: 20px;
+  bottom: -12px;
+  width: 200px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(94, 234, 212, 0.58);
+  filter: blur(12px);
+  opacity: 0;
+  animation: groundGlow 5s 1.2s ease both;
+}
+
+.film-brand {
+  position: relative;
+  z-index: 5;
+  margin-top: 330px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(28px) scale(0.88);
+  animation: brandReveal 5s 1.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.film-brand-kicker {
+  display: block;
+  color: #87e7d4;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.film-brand h1 {
+  color: #f2d39a;
+  font-size: clamp(4.3rem, 12vw, 8rem);
+  line-height: 1;
+  text-shadow: 0 10px 38px rgba(0, 0, 0, 0.55), 0 0 28px rgba(242, 211, 154, 0.22);
+}
+
+.film-brand p {
+  color: #dbeafe;
+  font-size: clamp(1rem, 2.4vw, 1.35rem);
+  margin-top: 8px;
+  letter-spacing: 0.04em;
+}
+
+.film-enter-btn {
+  position: absolute;
+  z-index: 8;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 1px solid rgba(94, 234, 212, 0.48);
+  border-radius: 999px;
+  padding: 9px 18px;
+  background: rgba(7, 17, 29, 0.74);
+  color: #dffcf6;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  opacity: 0;
+  animation: enterButtonReveal 5s 3.4s ease both;
 }
 
 .welcome-card {
@@ -157,6 +360,71 @@ body {
 
 @keyframes welcomeOrbit {
   to { transform: rotate(360deg); }
+}
+
+@keyframes houseReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(90px) scale(0.48) rotateX(18deg);
+    filter: blur(10px);
+  }
+  18% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  38% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1) rotateX(0);
+  }
+  74% {
+    opacity: 1;
+    transform: translateY(-12px) scale(1) rotateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(1.08);
+  }
+}
+
+@keyframes roofBuild {
+  0%, 8% { transform: translateY(-35px) scale(0.2); opacity: 0; }
+  28%, 82% { transform: translateY(0) scale(1); opacity: 1; }
+  100% { transform: translateY(-18px) scale(1.04); opacity: 0; }
+}
+
+@keyframes windowsGlow {
+  0%, 38% { box-shadow: inset 0 0 12px rgba(255,255,255,.38), 0 0 0 rgba(94,234,212,0); }
+  55%, 82% { box-shadow: inset 0 0 12px rgba(255,255,255,.38), 0 0 18px rgba(94,234,212,.9); }
+  100% { box-shadow: inset 0 0 12px rgba(255,255,255,.38), 0 0 0 rgba(94,234,212,0); }
+}
+
+@keyframes groundGlow {
+  0%, 25% { opacity: 0; transform: scaleX(.2); }
+  45%, 82% { opacity: 1; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1.4); }
+}
+
+@keyframes brandReveal {
+  0%, 28% { opacity: 0; transform: translateY(28px) scale(.88); filter: blur(10px); }
+  45%, 82% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  100% { opacity: 0; transform: translateY(-18px) scale(1.03); filter: blur(4px); }
+}
+
+@keyframes flareIn {
+  0%, 20% { opacity: 0; transform: scale(.2); }
+  38% { opacity: 1; transform: scale(1.8); }
+  70%, 100% { opacity: 0; transform: scale(3.2); }
+}
+
+@keyframes enterButtonReveal {
+  0%, 64% { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  72%, 88% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(8px); }
+}
+
+@keyframes filmExit {
+  0%, 88% { opacity: 1; transform: scale(1); filter: brightness(1); }
+  100% { opacity: 0; transform: scale(1.035); filter: brightness(.72); }
 }
 
 .cyber-grid-bg {
