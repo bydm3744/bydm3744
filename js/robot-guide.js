@@ -11,43 +11,56 @@ class SakinaRobotGuide {
       rate: 0.92,
       pitch: 1,
       volume: 1,
-      preferredVoices: ["ar-EG", "ar"]
+      preferredVoices: {
+        ar: [
+          "Microsoft Salma Online (Natural) - Arabic (Egypt)",
+          "Google العربية",
+          "Google Arabic"
+        ],
+        en: [
+          "Microsoft Aria Online (Natural) - English (United States)",
+          "Microsoft Jenny Online (Natural) - English (United States)",
+          "Google US English",
+          "Samantha",
+          "Microsoft Zira"
+        ]
+      }
     };
 
     this.stageGuides = {
       ar: {
-        home: "أهلا بك في الصفحة الرئيسية. يمكنك استعراض العقارات، وحساب الميزانية، ومقارنة الوحدات، أو حجز معاينة.",
-        properties: "من هنا يمكنك البحث عن العقار بالاسم أو المنطقة، وتحديد النوع والسعر والمساحة. افتح أي وحدة لمشاهدة غرفها وإضافة العقار للمفضلة والمقارنة.",
-        favorites: "هنا ستجد جميع العقارات التي أضفتها إلى المفضلة؛ يمكنك الرجوع إليها ومقارنتها متى شئت.",
-        map: "هذه خريطة العقارات التفاعلية. يمكنك تصفية الوحدات حسب النوع وتكبير الخريطة، ثم الضغط على أي موقع لعرض تفاصيله.",
-        calculators: "هنا توجد حاسبة الأقساط، وعائد الإيجار، وتكلفة التشطيب والفرش، ومقارنة الإيجار بالتمليك.",
-        guide: "ستجد في هذا القسم شرحا لكيفية استخدام أقسام الموقع وأدواته.",
-        database: "من هنا يمكن إدارة بيانات العقارات، وإضافة الإعلانات وتعديلها وحذفها واستيرادها أو تصديرها.",
-        "calc-installment": "أدخل سعر الوحدة والمقدم ومدة التقسيط، وستظهر لك الخطة وجدول الأقساط ويمكنك إرسالها عبر واتساب.",
-        "calc-roi": "أدخل سعر الشراء والإيجار الشهري والمصاريف السنوية لمعرفة صافي العائد المتوقع.",
-        "calc-finishing": "اختر مساحة الوحدة ومستوى التشطيب والإضافات، وسنحسب لك التكلفة الإجمالية.",
-        "calc-rentVsBuy": "يمكنك هنا مقارنة تكلفة الإيجار ببدء التمليك من خلال مقدم الأقساط ومدة السداد.",
-        "modal-affordability": "اختر طريقة الحساب بالميزانية أو بالقسط الشهري، وسنعرض لك الوحدات المناسبة.",
-        "modal-booking": "اختر العقار، وأدخل اسمك ورقمك، وحدد نوع المعاينة والموعد المناسب ثم أكد الحجز.",
-        "modal-compare": "قارن الوحدات المختارة من حيث السعر والموقع والمساحة والغرف وموعد التسليم.",
-        "modal-property": "يمكنك استعراض تفاصيل الوحدة والتنقل بين الغرف وتشغيل الجولة الداخلية."
+        home: "أهلاً بيك في سكينة! اتفرّج على العقارات، احسب ميزانيتك، قارن الوحدات، أو احجز معاينة بسهولة.",
+        properties: "هنا تقدر تدور على عقار بالاسم أو المنطقة، وتفلتر حسب النوع والسعر والمساحة. افتح أي وحدة علشان تشوف غرفها وتضيفها للمفضلة أو المقارنة.",
+        favorites: "هنا هتلاقي العقارات اللي عجبتك وضفتها للمفضلة. ارجعلها أو قارن بينها في أي وقت.",
+        map: "دي خريطة العقارات. فلتر الوحدات حسب النوع، كبّر الخريطة، واضغط على أي علامة علشان تعرف تفاصيل العقار.",
+        calculators: "هنا هتلاقي حاسبات الأقساط وعائد الإيجار وتكلفة التشطيب، وكمان مقارنة الإيجار بالتمليك.",
+        guide: "من هنا هتعرف تستخدم أقسام الموقع والأدوات اللي فيه.",
+        database: "من هنا تقدر تدير بيانات العقارات: تضيف إعلان، تعدّله أو تحذفه، وتستورد البيانات أو تصدّرها.",
+        "calc-installment": "اكتب سعر الوحدة والمقدم ومدة التقسيط، وهتظهرلك قيمة الأقساط وجدول السداد. وتقدر تبعته على واتساب.",
+        "calc-roi": "اكتب سعر الشراء والإيجار الشهري والمصاريف السنوية، وهتعرف صافي العائد المتوقع.",
+        "calc-finishing": "اختار مساحة الوحدة ومستوى التشطيب والإضافات اللي محتاجها، وهحسبلك التكلفة كلها.",
+        "calc-rentVsBuy": "قارن هنا بين الإيجار والتمليك، على حسب المقدم والقسط ومدة السداد.",
+        "modal-affordability": "اختار تحسب على حسب ميزانيتك أو القسط الشهري، وهعرضلك الوحدات المناسبة.",
+        "modal-booking": "اختار العقار، واكتب اسمك ورقمك، وحدد نوع المعاينة والميعاد المناسب، وبعدها أكّد الحجز.",
+        "modal-compare": "هنا تقدر تقارن الوحدات اللي اخترتها من ناحية السعر والمكان والمساحة والغرف وميعاد التسليم.",
+        "modal-property": "اتفرّج على تفاصيل الوحدة، وتنقّل بين الغرف، وشغّل الجولة الداخلية."
       },
       en: {
-        home: "Welcome to the main page. Explore properties, calculate your budget, compare homes, or book a viewing.",
-        properties: "Search by name or area, filter by property type, price, and size, then open a property to view its rooms or save it for comparison.",
-        favorites: "Here are all the properties you have saved as favorites. You can review and compare them whenever you like.",
-        map: "This is the interactive property map. Filter locations by type, enlarge the map, and select a pin to view property details.",
-        calculators: "Use the installment calculator, rental return calculator, finishing cost estimator, or rent-versus-buy comparison.",
-        guide: "This section explains how to use the website's tools and property services.",
-        database: "Manage property records here: add, edit, delete, import, or export listings.",
-        "calc-installment": "Enter the property price, down payment, and repayment period to see the payment plan and schedule.",
-        "calc-roi": "Enter the purchase price, monthly rent, and annual expenses to estimate the expected rental return.",
-        "calc-finishing": "Choose the unit area, finishing level, and optional extras to calculate the total finishing cost.",
-        "calc-rentVsBuy": "Compare renting with buying based on the down payment, monthly installments, and repayment period.",
-        "modal-affordability": "Choose whether to calculate from your total budget or monthly payment, then we will show suitable properties.",
-        "modal-booking": "Select a property, enter your name and phone number, choose your preferred viewing, and confirm the booking.",
-        "modal-compare": "Compare selected properties by price, location, area, number of rooms, and delivery date.",
-        "modal-property": "View the property details, move between rooms, and start the interior room tour."
+        home: "Hey, welcome to Sakina! Browse homes, figure out your budget, compare places, or book a viewing.",
+        properties: "Search by name or neighborhood, then filter by type, price, or size. Open a listing to check out the rooms and save it to favorites or your comparison.",
+        favorites: "Here are the places you saved. Come back anytime to check them out or compare them.",
+        map: "Here's the property map. Filter by type, zoom in, and tap a pin to check out a listing.",
+        calculators: "Use these tools to work out payments, rental returns, renovation costs, or whether renting or buying makes more sense.",
+        guide: "Need a hand? This section walks you through the site's features and tools.",
+        database: "Manage your listings here: add one, edit it, delete it, or import and export your data.",
+        "calc-installment": "Enter the home price, down payment, and payment term to see your plan. You can share it on WhatsApp, too.",
+        "calc-roi": "Add the purchase price, monthly rent, and yearly expenses to get an estimate of your rental return.",
+        "calc-finishing": "Pick the home size, finish level, and any extras you want. We'll work out the total cost.",
+        "calc-rentVsBuy": "See how renting stacks up against buying, based on your down payment, monthly payments, and loan term.",
+        "modal-affordability": "Choose whether to start with your budget or monthly payment, and we'll show you homes that fit.",
+        "modal-booking": "Pick a property, add your name and phone number, choose a viewing time, then confirm your booking.",
+        "modal-compare": "Compare your picks by price, location, size, rooms, and move-in date.",
+        "modal-property": "Check out the property details, look through the rooms, and start the inside tour."
       }
     };
 
@@ -87,8 +100,8 @@ class SakinaRobotGuide {
       const utter = new SpeechSynthesisUtterance(cleanText);
       const matchingVoice = this.pickVoice();
       utter.lang = matchingVoice?.lang || (this.language === "en" ? "en-US" : "ar-EG");
-      utter.rate = this.language === "en" ? 0.94 : this.voiceConfig.rate;
-      utter.pitch = this.language === "en" ? 1 : this.voiceConfig.pitch;
+      utter.rate = this.language === "en" ? 0.96 : this.voiceConfig.rate;
+      utter.pitch = this.voiceConfig.pitch;
       utter.volume = this.voiceConfig.volume;
       if (matchingVoice) utter.voice = matchingVoice;
       utter.onstart = () => this.avatarBtn?.classList.add("speaking");
@@ -99,15 +112,30 @@ class SakinaRobotGuide {
   }
 
   prepareText(rawText) {
-    return String(rawText || "")
+    const text = String(rawText || "")
       .replace(/[\u{1F300}-\u{1FAFF}#*•~_]/gu, " ")
-      .replace(/\bم²\b/g, " متر مربع ")
-      .replace(/\bم2\b/g, " متر مربع ")
-      .replace(/\bج\.م\b/g, " جنيه مصري ")
-      .replace(/\bر\.س\b/g, " ريال سعودي ")
-      .replace(/\bد\.إ\b/g, " درهم إماراتي ")
-      .replace(/\bتشطيب\s+سوبر\s+لوكس\b/g, "تشطيب سوبر لوكس")
-      .replace(/،/g, "، ")
+      .replace(/تشطيب\s+سوبر\s+لوكس/g, "تشطيب سوبر لوكس");
+    const spokenText = this.language === "en"
+      ? text
+        .replace(/ج\.م/g, " Egyptian pounds ")
+        .replace(/ر\.س/g, " Saudi riyals ")
+        .replace(/د\.إ/g, " UAE dirhams ")
+        .replace(/\$/g, " US dollars ")
+        .replace(/\bEGP\b/gi, "Egyptian pounds")
+        .replace(/م²|م2|m²/gi, " square meters ")
+        .replace(/sq\s*ft/gi, " square feet ")
+        .replace(/،/g, ", ")
+      : text
+        .replace(/م²|م2|m²/gi, " متر مربع ")
+        .replace(/sq\s*ft/gi, " قدم مربع ")
+        .replace(/ج\.م/g, " جنيه مصري ")
+        .replace(/ر\.س/g, " ريال سعودي ")
+        .replace(/د\.إ/g, " درهم إماراتي ")
+        .replace(/\$/g, " دولار أمريكي ")
+        .replace(/\bEGP\b/gi, " جنيه مصري ")
+        .replace(/،/g, "، ");
+    return spokenText
+      .replace(/\s+([،,])/g, "$1")
       .replace(/\s+/g, " ")
       .trim();
   }
@@ -116,25 +144,35 @@ class SakinaRobotGuide {
     if (!("speechSynthesis" in window)) return null;
     const voices = window.speechSynthesis.getVoices();
     if (!voices?.length) return null;
+    const language = this.language === "en" ? "en" : "ar";
+    const preferredNames = this.voiceConfig.preferredVoices[language]
+      .map((name) => name.toLowerCase());
+    const languagePrefix = language === "en" ? "en" : "ar";
+    const regionalLanguage = language === "en" ? "en-us" : "ar-eg";
+    const matchingVoices = voices.filter((voice) =>
+      voice.lang.toLowerCase().startsWith(languagePrefix)
+    );
+    const naturalPreferredNames = preferredNames.filter((name) =>
+      /natural|online|neural/.test(name)
+    );
+    const preferredNaturalVoice = matchingVoices.find((voice) =>
+      naturalPreferredNames.some((name) => voice.name.toLowerCase().includes(name))
+    );
+    if (preferredNaturalVoice) return preferredNaturalVoice;
 
-    if (this.language === "ar") {
-      for (const target of this.voiceConfig.preferredVoices) {
-        const voice = voices.find((item) => {
-          const name = item.name.toLowerCase();
-          const lang = item.lang.toLowerCase();
-          return name.includes(target.toLowerCase()) || lang.includes(target.toLowerCase());
-        });
-        if (voice) return voice;
-      }
-      return voices.find((voice) => voice.lang.toLowerCase().startsWith("ar")) || null;
-    }
+    const naturalVoice = matchingVoices.find((voice) =>
+      /natural|online|neural/i.test(voice.name)
+    );
+    if (naturalVoice) return naturalVoice;
 
-    const englishVoice = voices.find((voice) => {
-      const name = voice.name.toLowerCase();
-      return voice.lang.toLowerCase().startsWith("en") &&
-        (name.includes("natural") || name.includes("zira") || name.includes("samantha") || name.includes("google"));
-    });
-    return englishVoice || voices.find((voice) => voice.lang.toLowerCase().startsWith("en")) || null;
+    const preferredVoice = matchingVoices.find((voice) =>
+      preferredNames.some((name) => voice.name.toLowerCase().includes(name))
+    );
+    if (preferredVoice) return preferredVoice;
+
+    return matchingVoices.find((voice) =>
+      voice.lang.toLowerCase() === regionalLanguage
+    ) || matchingVoices[0] || null;
   }
 
   stopSpeech() {
@@ -152,8 +190,8 @@ class SakinaRobotGuide {
 
   welcomeVoice() {
     this.speak(this.language === "en"
-      ? "Welcome to Sakina. I will guide you through properties, calculators, maps, comparisons, and viewing bookings."
-      : "أهلا بك في سكينة. سأساعدك في تصفح العقارات وحساب الأسعار ومقارنة الوحدات وحجز المعاينة.");
+      ? "Hey, welcome to Sakina! I can help you find a place, compare your options, work out the costs, or book a viewing."
+      : "أهلاً بيك في سكينة! أقدر أساعدك تلاقي عقار مناسب، وتقارن بين الوحدات، وتحسب التكلفة، أو تحجز معاينة.");
   }
 
   setLanguage(language) {
