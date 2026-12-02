@@ -8,18 +8,10 @@ class SakinaRobotGuide {
     this.lastText = "";
     this.language = document.documentElement.lang === "en" ? "en" : "ar";
     this.voiceConfig = {
-      rate: 0.88,
-      pitch: 0.96,
+      rate: 0.92,
+      pitch: 1,
       volume: 1,
-      preferredVoices: [
-        "Microsoft Salma Online (Natural) - Arabic (Egypt)",
-        "Microsoft Hoda",
-        "Microsoft Naayf",
-        "Google العربية",
-        "ar-EG",
-        "ar-SA",
-        "ar"
-      ]
+      preferredVoices: ["ar-EG", "ar"]
     };
 
     this.stageGuides = {

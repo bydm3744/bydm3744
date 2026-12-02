@@ -299,6 +299,14 @@ class SakinaApp {
     this.activeSection = "home";
     this.homeFeaturedIndex = 0;
     this.homeFeaturedTransitioning = false;
+    this.realMap = null;
+    this.mapMarkerLayer = null;
+    this.selectedLocationMarker = null;
+    this.mapResizeObserver = null;
+    this.mapRefreshTimer = null;
+    this.mapFilterType = "all";
+    this.leafletPromise = null;
+    this.houseAnimationPromise = null;
 
     this.init();
   }
@@ -492,6 +500,46 @@ class SakinaApp {
     backdrop?.addEventListener("click", () => toggle(false));
   }
 
+  loadLeaflet() {
+    if (this.leafletPromise) return this.leafletPromise;
+
+    let stylesheet;
+    let script;
+    const stylesheetPromise = new Promise((resolve, reject) => {
+      stylesheet = document.createElement("link");
+      stylesheet.rel = "stylesheet";
+      stylesheet.href = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";
+      stylesheet.crossOrigin = "anonymous";
+      stylesheet.onload = resolve;
+      stylesheet.onerror = () => reject(new Error("Leaflet stylesheet failed to load."));
+      document.head.appendChild(stylesheet);
+    });
+
+    const scriptPromise = window.L
+      ? Promise.resolve()
+      : new Promise((resolve, reject) => {
+        script = document.createElement("script");
+        script.src = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js";
+        script.crossOrigin = "anonymous";
+        script.onload = () => {
+          if (window.L) resolve();
+          else reject(new Error("Leaflet loaded without exposing its API."));
+        };
+        script.onerror = () => reject(new Error("Leaflet script failed to load."));
+        document.head.appendChild(script);
+      });
+
+    this.leafletPromise = Promise.all([stylesheetPromise, scriptPromise])
+      .then(() => window.L)
+      .catch((error) => {
+        this.leafletPromise = null;
+        stylesheet.remove();
+        script?.remove();
+        throw error;
+      });
+    return this.leafletPromise;
+  }
+
   bindNavigation() {
     document.querySelectorAll("[data-section]").forEach((el) => {
       el.addEventListener("click", (e) => {
@@ -543,7 +591,23 @@ class SakinaApp {
     } else if (sectionKey === "favorites") {
       this.renderFavoritesGrid();
     } else if (sectionKey === "map") {
-      this.renderMapPins("all");
+      this.mapFilterType = "all";
+      document.querySelectorAll(".map-chip").forEach((chip) => {
+        chip.classList.toggle("active", chip.getAttribute("data-map-type") === "all");
+      });
+      this.loadLeaflet()
+        .then(() => {
+          if (this.activeSection === "map") {
+            this.renderMapPins(this.mapFilterType);
+          }
+        })
+        .catch((error) => {
+          console.error("Could not load the map:", error);
+          const canvas = document.getElementById("interactiveMapCanvas");
+          if (canvas) {
+            canvas.innerHTML = `<div class="map-load-error"><p>${this.isEnglish() ? "Map library could not be loaded. Check your internet connection and try again." : "تعذر تحميل مكتبة الخريطة. تحقق من اتصال الإنترنت وحاول مجدداً."}</p></div>`;
+          }
+        });
       this.updateViewportLabel();
     } else if (sectionKey === "calculators") {
       this.populateCalcUnitSelect();
@@ -736,7 +800,11 @@ class SakinaApp {
   cardHtml(item, extraClass = "") {
     const isFav = this.favorites.includes(item.id);
     const inCompare = this.compareList.includes(item.id);
+    const isFeatured = extraClass.split(/\s+/).includes("featured-property-card");
     const coverImg = item.roomsTour?.[0]?.img || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=80";
+    const thumbnailImg = coverImg
+      .replace(/([?&])w=\d+/, "$1w=640")
+      .replace(/([?&])q=\d+/, "$1q=75");
     const title = this.getPropertyTitle(item);
     const city = this.getPropertyCity(item);
     const type = this.getPropertyType(item.type);
@@ -756,7 +824,8 @@ class SakinaApp {
 
     return `
       <article class="prop-card tilt-card ${extraClass}">
-        <div class="prop-thumb" style="background-image:url('${coverImg}')">
+        <div class="prop-thumb">
+          <img src="${thumbnailImg}" alt="${title}" loading="${isFeatured ? "eager" : "lazy"}" decoding="async" fetchpriority="${isFeatured ? "high" : "low"}">
           <span class="prop-badge">${type} • ${delivery}</span>
         </div>
         <div class="prop-body">
@@ -990,7 +1059,8 @@ class SakinaApp {
       chip.addEventListener("click", () => {
         document.querySelectorAll(".map-chip").forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
-        this.renderMapPins(chip.getAttribute("data-map-type"));
+        this.mapFilterType = chip.getAttribute("data-map-type") || "all";
+        this.renderMapPins(this.mapFilterType);
       });
     });
 
@@ -998,101 +1068,141 @@ class SakinaApp {
       document.querySelectorAll(".map-chip").forEach((c) => {
         c.classList.toggle("active", c.getAttribute("data-map-type") === "all");
       });
-      this.renderMapPins("all");
+      this.mapFilterType = "all";
+      this.renderMapPins(this.mapFilterType);
     });
 
-    document.getElementById("toggleFullscreenMapBtn")?.addEventListener("click", () => {
+    document.getElementById("toggleFullscreenMapBtn")?.addEventListener("click", async () => {
       const panel = document.getElementById("mapPanel");
-      if (!document.fullscreenElement && panel?.requestFullscreen) {
-        panel.requestFullscreen().catch(() => {});
-      } else if (document.exitFullscreen) {
-        document.exitFullscreen().catch(() => {});
+      try {
+        if (!document.fullscreenElement) {
+          await panel?.requestFullscreen?.();
+        } else {
+          await document.exitFullscreen?.();
+        }
+      } catch (error) {
+        console.warn("Fullscreen unavailable:", error);
       }
-      window.setTimeout(() => this.realMap?.invalidateSize(), 220);
+
+      this.refreshMapSize();
     });
+
+    window.addEventListener("resize", () => this.refreshMapSize(), { passive: true });
+    window.addEventListener("orientationchange", () => this.refreshMapSize(), { passive: true });
+    document.addEventListener("fullscreenchange", () => this.refreshMapSize());
+
+    const canvas = document.getElementById("interactiveMapCanvas");
+    if (canvas && "ResizeObserver" in window) {
+      this.mapResizeObserver = new ResizeObserver(() => this.refreshMapSize());
+      this.mapResizeObserver.observe(canvas);
+    }
+  }
+
+  refreshMapSize() {
+    window.clearTimeout(this.mapRefreshTimer);
+    this.mapRefreshTimer = window.setTimeout(() => {
+      this.realMap?.invalidateSize({ pan: false, animate: false });
+    }, 250);
   }
 
   renderMapPins(type) {
     const canvas = document.getElementById("interactiveMapCanvas");
     if (!canvas) return;
-    const filtered = type === "all" ? this.properties : this.properties.filter((p) => p.type === type);
     if (!window.L) {
-      canvas.innerHTML = `<p class="muted map-load-error">${this.isEnglish() ? "Map library could not be loaded." : "تعذر تحميل مكتبة الخريطة."}</p>`;
+      this.mapFilterType = type || "all";
       return;
     }
 
-    canvas.innerHTML = `
-      <div id="leafletMap" class="leaflet-map"></div>
-      <div class="map-zoom-controls" aria-label="${this.isEnglish() ? "Map zoom controls" : "أزرار تكبير وتصغير الخريطة"}">
-        <button type="button" id="mapZoomInBtn" title="${this.isEnglish() ? "Zoom in" : "تكبير"}">＋</button>
-        <button type="button" id="mapZoomOutBtn" title="${this.isEnglish() ? "Zoom out" : "تصغير"}">−</button>
-        <button type="button" id="mapResetViewBtn" title="${this.isEnglish() ? "Reset map" : "إعادة الخريطة"}">⌖</button>
-      </div>
-      <div id="selectedMapLocation" class="selected-map-location">${this.isEnglish() ? "Click the map to select a location" : "اضغط على الخريطة لتحديد مكان"}</div>
-    `;
-
-    if (this.realMap) {
-      this.realMap.remove();
+    if (!canvas.querySelector("#leafletMap")) {
+      if (this.realMap) this.realMap.remove();
       this.realMap = null;
+      this.mapMarkerLayer = null;
+      this.selectedLocationMarker = null;
+
+      canvas.innerHTML = `
+        <div id="leafletMap" class="leaflet-map"></div>
+        <div class="map-zoom-controls" aria-label="${this.isEnglish() ? "Map zoom controls" : "أزرار تكبير وتصغير الخريطة"}">
+          <button type="button" id="mapZoomInBtn" title="${this.isEnglish() ? "Zoom in" : "تكبير"}">＋</button>
+          <button type="button" id="mapZoomOutBtn" title="${this.isEnglish() ? "Zoom out" : "تصغير"}">−</button>
+          <button type="button" id="mapResetViewBtn" title="${this.isEnglish() ? "Reset map" : "إعادة الخريطة"}">⌖</button>
+        </div>
+        <div id="selectedMapLocation" class="selected-map-location">${this.isEnglish() ? "Click the map to select a location" : "اضغط على الخريطة لتحديد مكان"}</div>
+      `;
+
+      this.realMap = window.L.map("leafletMap", {
+        zoomControl: true,
+        scrollWheelZoom: !window.L.Browser.mobile,
+        touchZoom: true,
+        dragging: true,
+        tap: true
+      }).setView([30.0444, 31.2357], 10);
+
+      window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(this.realMap);
+
+      this.mapMarkerLayer = window.L.layerGroup().addTo(this.realMap);
+
+      document.getElementById("mapZoomInBtn")?.addEventListener("click", () => this.realMap?.zoomIn());
+      document.getElementById("mapZoomOutBtn")?.addEventListener("click", () => this.realMap?.zoomOut());
+      document.getElementById("mapResetViewBtn")?.addEventListener("click", () => {
+        this.realMap?.setView([30.0444, 31.2357], 10);
+      });
+
+      this.realMap.on("click", (event) => {
+        const { lat, lng } = event.latlng;
+
+        if (this.selectedLocationMarker) {
+          this.realMap.removeLayer(this.selectedLocationMarker);
+        }
+
+        this.selectedLocationMarker = window.L.circleMarker([lat, lng], {
+          radius: 8,
+          color: "#10b981",
+          fillColor: "#34d399",
+          fillOpacity: 0.9,
+          weight: 3
+        }).addTo(this.realMap);
+
+        const label = document.getElementById("selectedMapLocation");
+        if (label) {
+          label.textContent = this.isEnglish()
+            ? `Selected location: ${lat.toFixed(5)}, ${lng.toFixed(5)}`
+            : `المكان المحدد: ${lat.toFixed(5)}، ${lng.toFixed(5)}`;
+        }
+      });
     }
-
-    this.realMap = window.L.map("leafletMap", {
-      zoomControl: true,
-      scrollWheelZoom: true
-    }).setView([30.0444, 31.2357], 10);
-
-    window.L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap contributors",
-      maxZoom: 19
-    }).addTo(this.realMap);
 
     const locationById = {
       "SK-101": [30.4241, 31.5611],
       "SK-102": [30.0161, 31.0114],
       "SK-103": [30.0141, 31.4003],
-      "SK-104": [30.0199, 31.7196]
+      "SK-104": [30.0199, 31.7196],
+      "SK-105": [30.0141, 31.4003]
     };
 
-    this.propertyMarkers = [];
+    this.mapMarkerLayer.clearLayers();
+    const filtered = type === "all"
+      ? this.properties
+      : this.properties.filter((property) => property.type === type);
+
     filtered.forEach((item) => {
-      const coords = locationById[item.id] || [30.0444, 31.2357];
+      const coords = Number.isFinite(item.lat) && Number.isFinite(item.lng)
+        ? [item.lat, item.lng]
+        : locationById[item.id] || [30.0444, 31.2357];
+
       const marker = window.L.marker(coords)
-        .addTo(this.realMap)
+        .addTo(this.mapMarkerLayer)
         .bindPopup(`
           <strong>${this.getPropertyTitle(item)}</strong><br>
           ${this.getPropertyCity(item)}<br>
           ${this.formatPrice(item.price)}
         `);
       marker.on("click", () => this.openPropertyDetail(item.id));
-      this.propertyMarkers.push(marker);
     });
 
-    this.realMap.on("click", (event) => {
-      const { lat, lng } = event.latlng;
-      if (this.selectedLocationMarker) {
-        this.realMap.removeLayer(this.selectedLocationMarker);
-      }
-      this.selectedLocationMarker = window.L.circleMarker([lat, lng], {
-        radius: 8,
-        color: "#10b981",
-        fillColor: "#34d399",
-        fillOpacity: 0.9,
-        weight: 3
-      }).addTo(this.realMap);
-
-      const selectedLabel = document.getElementById("selectedMapLocation");
-      if (selectedLabel) {
-        selectedLabel.textContent = this.isEnglish()
-          ? `Selected location: ${lat.toFixed(5)}, ${lng.toFixed(5)}`
-          : `المكان المحدد: ${lat.toFixed(5)}، ${lng.toFixed(5)}`;
-      }
-    });
-
-    document.getElementById("mapZoomInBtn")?.addEventListener("click", () => this.realMap.zoomIn());
-    document.getElementById("mapZoomOutBtn")?.addEventListener("click", () => this.realMap.zoomOut());
-    document.getElementById("mapResetViewBtn")?.addEventListener("click", () => this.realMap.setView([30.0444, 31.2357], 10));
-
-    window.setTimeout(() => this.realMap.invalidateSize(), 100);
+    this.refreshMapSize();
   }
 
   switchCalcTab(tabKey) {
@@ -1355,7 +1465,7 @@ class SakinaApp {
 
       ${item.external3DTour ? `
         <div class="external-3d-tour">
-          <div id="sakeena-3d-house" aria-label="${english ? "3D house view" : "عرض المنزل"}" role="img"></div>
+          <div id="sakeena-3d-house" data-property-id="${item.id}" aria-label="${english ? "3D house view" : "عرض المنزل"}" role="img"></div>
         </div>
       ` : ""}
 
@@ -1364,7 +1474,8 @@ class SakinaApp {
           ${rooms.map((r, idx) => `<button type="button" class="filter-chip ${idx === 0 ? "active" : ""}" data-room-idx="${idx}">${this.getRoomName(r.name)}</button>`).join("")}
           <button type="button" class="pill-btn glow-btn" id="toggleTourAnimBtn">${tourLabel}</button>
         </div>
-        <div id="tourStage" class="tour-stage" style="background-image:url('${firstRoom.img}')">
+        <div id="tourStage" class="tour-stage">
+          <img id="tourStageImage" class="tour-stage-image" src="${firstRoom.img}" alt="${firstRoomName}" loading="eager" decoding="async">
           <div id="tourCaption" class="tour-caption">${firstRoomName}: ${firstRoom.note}</div>
         </div>
       </div>
@@ -1385,13 +1496,15 @@ class SakinaApp {
 
     const stage = document.getElementById("tourStage");
     const caption = document.getElementById("tourCaption");
+    const stageImage = document.getElementById("tourStageImage");
     document.querySelectorAll("#propModalBody [data-room-idx]").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#propModalBody [data-room-idx]").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const rm = rooms[Number(btn.getAttribute("data-room-idx"))];
-        if (rm && stage && caption) {
-          stage.style.backgroundImage = `url('${rm.img}')`;
+        if (rm && stage && caption && stageImage) {
+          stageImage.src = rm.img;
+          stageImage.alt = this.getRoomName(rm.name);
           caption.textContent = `${window.SakinaApp.getRoomName(rm.name)}: ${rm.note}`;
         }
       });
@@ -1402,7 +1515,28 @@ class SakinaApp {
     });
 
     this.openModal("propertyModal");
+    if (item.external3DTour) this.loadHouseAnimation();
     window.SakinaRobot.announceStage("modal-property");
+  }
+
+  loadHouseAnimation() {
+    if (this.houseAnimationPromise) return this.houseAnimationPromise;
+
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = new URL("house-animation.js", document.baseURI).href;
+    script.crossOrigin = "anonymous";
+    this.houseAnimationPromise = new Promise((resolve, reject) => {
+      script.onload = resolve;
+      script.onerror = () => reject(new Error("3D house animation failed to load."));
+      document.head.appendChild(script);
+    }).catch((error) => {
+      console.error("Could not load the 3D house animation:", error);
+      script.remove();
+      this.houseAnimationPromise = null;
+    });
+
+    return this.houseAnimationPromise;
   }
 
   openModal(modalId, propertyId = null) {

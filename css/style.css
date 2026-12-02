@@ -183,9 +183,66 @@ body {
   pointer-events: none;
 }
 
+#constellation-drift-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  display: block;
+  pointer-events: none;
+}
+
 @keyframes auroraShift {
   0% { transform: translate3d(-2%, -2%, 0) scale(1); }
   100% { transform: translate3d(2%, 3%, 0) scale(1.06); }
+}
+
+@media (max-width: 700px) {
+  .aurora-layer { filter: blur(36px); }
+  .ring:nth-child(n + 4) { display: none; }
+}
+
+.low-power-mode .aurora-layer { filter: blur(30px); }
+.low-power-mode .ring:nth-child(n + 4) { display: none; }
+
+.rings-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(circle at center, rgba(14, 23, 42, 0.35) 0%, transparent 100%);
+}
+
+.ring {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(rgba(8, 13, 26, 0.45), rgba(8, 13, 26, 0.45)) padding-box,
+    linear-gradient(135deg, rgba(56, 189, 248, 0.85), rgba(168, 85, 247, 0.8), rgba(45, 212, 191, 0.85)) border-box;
+  box-shadow: 0 0 28px rgba(56, 189, 248, 0.2), inset 0 0 22px rgba(168, 85, 247, 0.14);
+  opacity: 0;
+  animation: expandRing 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.ring:nth-child(1) { animation-delay: 0s; }
+.ring:nth-child(2) { animation-delay: -1.3s; }
+.ring:nth-child(3) { animation-delay: -2.6s; }
+.ring:nth-child(4) { animation-delay: -3.9s; }
+.ring:nth-child(5) { animation-delay: -5.2s; }
+
+@keyframes expandRing {
+  0% { transform: scale(0.35); opacity: 0; }
+  18% { opacity: 0.9; }
+  75% { opacity: 0.35; }
+  100% { transform: scale(4.8); opacity: 0; }
 }
 
 #particles-bg {
@@ -211,11 +268,13 @@ body {
 
 #touch-glow {
   position: fixed;
+  top: 0;
+  left: 0;
   width: 280px;
   height: 280px;
   border-radius: 50%;
   pointer-events: none;
-  transform: translate(-50%, -50%);
+  transform: translate3d(var(--glow-x, -1000px), var(--glow-y, -1000px), 0) translate(-50%, -50%);
   background: radial-gradient(circle, rgba(16, 185, 129, calc(var(--glow-opacity) * 0.65)), rgba(6, 182, 212, calc(var(--glow-opacity) * 0.25)) 45%, transparent 72%);
   z-index: 9990;
   transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
@@ -293,6 +352,11 @@ body {
   color: #fff;
   background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
   box-shadow: 0 0 22px rgba(16, 185, 129, 0.45);
+}
+
+.brand-house-icon {
+  width: 25px;
+  height: 25px;
 }
 
 .brand-text strong {
@@ -641,6 +705,8 @@ html[dir="ltr"] .side-drawer.open {
 }
 
 #sakeena-3d-house canvas {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;
@@ -657,15 +723,206 @@ html[dir="ltr"] .side-drawer.open {
   border: 1px solid var(--border);
 }
 
+.sakina-3d {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 48px 20px;
+  direction: rtl;
+  font-family: inherit;
+}
+
+.sakina-3d *,
+.sakina-3d *::before,
+.sakina-3d *::after {
+  box-sizing: border-box;
+}
+
+.sakina-3d__content {
+  max-width: 1250px;
+  margin: 0 auto;
+}
+
+.sakina-3d__text {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.sakina-3d__tag {
+  display: inline-block;
+  color: var(--secondary);
+  font-size: 13px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.sakina-3d__text h2 {
+  margin: 12px 0;
+  color: var(--text);
+  font-size: clamp(26px, 4vw, 45px);
+}
+
+.sakina-3d__text p {
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.sakina-3d__scene {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  height: 600px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 25px;
+  background: #dcebf5;
+  isolation: isolate;
+}
+
+.sakina-3d__photo,
+.sakina-3d__overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.sakina-3d__photo {
+  z-index: 0;
+  object-fit: cover;
+  opacity: 0.22;
+  filter: saturate(0.8);
+}
+
+.sakina-3d__overlay {
+  z-index: 0;
+  background: linear-gradient(135deg, rgba(220, 239, 250, 0.65), rgba(255, 255, 255, 0.15));
+}
+
+.sakina-3d__scene .rings-bg {
+  z-index: 1;
+}
+
+.sakina-3d__house {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  left: 50%;
+  width: min(90%, 750px);
+  height: auto;
+  overflow: visible;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 25px 20px rgba(10, 35, 55, 0.18));
+}
+
+.sakina-3d .house-roof,
+.sakina-3d .house-upper,
+.sakina-3d .house-ground,
+.sakina-3d .house-base,
+.sakina-3d .house-windows,
+.sakina-3d .house-upper-windows {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.sakina-3d .house-roof { animation: sakinaRoof 8s ease-in-out infinite; }
+.sakina-3d .house-upper { animation: sakinaUpper 8s ease-in-out infinite; }
+.sakina-3d .house-ground { animation: sakinaGround 8s ease-in-out infinite; }
+.sakina-3d .house-base { animation: sakinaBase 8s ease-in-out infinite; }
+.sakina-3d .house-windows { animation: sakinaWindows 8s ease-in-out infinite; }
+.sakina-3d .house-upper-windows { animation: sakinaUpperWindows 8s ease-in-out infinite; }
+
+@keyframes sakinaRoof {
+  0%, 10%, 100% { transform: translateY(0) translateX(0); }
+  35%, 65% { transform: translateY(-100px) translateX(25px); }
+}
+
+@keyframes sakinaUpper {
+  0%, 10%, 100% { transform: translateY(0) translateX(0); }
+  35%, 65% { transform: translateY(-35px) translateX(-80px); }
+}
+
+@keyframes sakinaGround {
+  0%, 10%, 100% { transform: translateY(0) translateX(0); }
+  35%, 65% { transform: translateY(35px) translateX(70px); }
+}
+
+@keyframes sakinaBase {
+  0%, 10%, 100% { transform: translateY(0); }
+  35%, 65% { transform: translateY(100px); }
+}
+
+@keyframes sakinaWindows {
+  0%, 10%, 100% { transform: translateX(0); }
+  35%, 65% { transform: translateX(-45px); }
+}
+
+@keyframes sakinaUpperWindows {
+  0%, 10%, 100% { transform: translateX(0); }
+  35%, 65% { transform: translateX(45px); }
+}
+
+.sakina-3d__label {
+  position: absolute;
+  z-index: 3;
+  padding: 10px 16px;
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #19384f;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 5px 20px rgba(20, 50, 70, 0.08);
+  backdrop-filter: blur(8px);
+}
+
+.sakina-3d__label span {
+  margin-left: 6px;
+  color: #1689c9;
+}
+
+.sakina-3d .label-roof { top: 12%; right: 12%; }
+.sakina-3d .label-upper { top: 35%; left: 8%; }
+.sakina-3d .label-ground { right: 8%; bottom: 28%; }
+.sakina-3d .label-base { bottom: 12%; left: 15%; }
+
 @media (max-width: 700px) {
   #sakeena-3d-house {
     height: 420px;
   }
 }
 
+@media (max-width: 768px) {
+  .sakina-3d {
+    padding: 36px 12px;
+  }
+
+  .sakina-3d__scene {
+    height: 430px;
+    border-radius: 18px;
+  }
+
+  .sakina-3d__house {
+    top: 45%;
+    width: 110%;
+  }
+
+  .sakina-3d__label {
+    padding: 7px 10px;
+    font-size: 10px;
+  }
+
+}
+
 @media (prefers-reduced-motion: reduce) {
   #sakeena-3d-house {
     cursor: default;
+  }
+
+  .sakina-3d__house *,
+  .sakina-3d__house g {
+    animation: none !important;
   }
 }
 
@@ -787,9 +1044,16 @@ input, select {
 
 .prop-thumb {
   height: 185px;
-  background-size: cover;
-  background-position: center;
   position: relative;
+  overflow: hidden;
+  background: #0f172a;
+}
+
+.prop-thumb > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .prop-badge {
@@ -842,9 +1106,12 @@ input, select {
 
 .interactive-map {
   position: relative;
-  height: 390px;
+  width: 100%;
+  height: clamp(320px, 60vh, 650px);
+  min-height: 300px;
   border-radius: 20px;
   overflow: hidden;
+  isolation: isolate;
   margin: 14px 0;
   border: 1px solid var(--border);
   background: #dce9e1;
@@ -867,6 +1134,14 @@ input, select {
   height: 100%;
   z-index: 1;
   background: #dce9e1;
+}
+
+#leafletMap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
 }
 
 .map-zoom-controls {
@@ -930,6 +1205,45 @@ html[dir="ltr"] .selected-map-location {
   inset: 0;
   display: grid;
   place-items: center;
+}
+
+@media (max-width: 768px) {
+  #interactiveMapCanvas {
+    height: 55vh;
+    min-height: 320px;
+    max-height: 520px;
+    border-radius: 14px;
+  }
+
+  .map-zoom-controls button {
+    width: 44px;
+    height: 44px;
+  }
+
+  .selected-map-location {
+    max-width: calc(100% - 20px);
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  #interactiveMapCanvas {
+    height: 400px;
+    min-height: 300px;
+  }
+}
+
+#mapPanel:fullscreen {
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  border-radius: 0;
+  background: var(--bg);
+}
+
+#mapPanel:fullscreen #interactiveMapCanvas {
+  height: calc(100vh - 180px);
+  max-height: none;
 }
 
 .map-pins-layer {
@@ -1189,13 +1503,20 @@ th, td {
 .tour-stage {
   height: 220px;
   border-radius: 14px;
-  background-size: cover;
-  background-position: center;
   position: relative;
   overflow: hidden;
+  background: #0f172a;
   display: flex;
   align-items: flex-end;
   padding: 12px;
+}
+
+.tour-stage-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .tour-stage.animating {
@@ -1208,6 +1529,8 @@ th, td {
 }
 
 .tour-caption {
+  position: relative;
+  z-index: 1;
   background: rgba(7, 11, 20, 0.78);
   color: #fff;
   padding: 6px 12px;
@@ -1627,6 +1950,17 @@ html[dir="ltr"] .floating-dock {
   .featured-assembling .prop-body > *,
   .featured-assembling .prop-badge {
     animation: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 

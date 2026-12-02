@@ -1,20 +1,31 @@
 import * as THREE from
   "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
 
+let activeContainer = null;
+let cleanupActiveHouse = null;
+
 function initSakeenaHouse() {
   const container = document.getElementById("sakeena-3d-house");
 
   if (!container || container.dataset.initialized === "true") return;
+  if (activeContainer && activeContainer !== container) {
+    cleanupActiveHouse?.();
+    cleanupActiveHouse = null;
+  }
+
+  activeContainer = container;
   container.dataset.initialized = "true";
-  container.addEventListener("click", () => {
+  const handleClick = () => {
     const propertyId = container.dataset.propertyId;
     window.SakinaApp?.openPropertyDetail(propertyId);
-  });
-  container.addEventListener("keydown", (event) => {
+  };
+  const handleKeydown = (event) => {
     if (event.key !== "Enter" && event.key !== " ") return;
     event.preventDefault();
     window.SakinaApp?.openPropertyDetail(container.dataset.propertyId);
-  });
+  };
+  container.addEventListener("click", handleClick);
+  container.addEventListener("keydown", handleKeydown);
 
   const scene = new THREE.Scene();
 
@@ -28,14 +39,15 @@ function initSakeenaHouse() {
   camera.position.set(10, 7, 12);
   camera.lookAt(0, 2, 0);
 
+  const lowPowerMode = document.documentElement.classList.contains("low-power-mode");
   const renderer = new THREE.WebGLRenderer({
     alpha: true,
-    antialias: true
+    antialias: !lowPowerMode
   });
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, lowPowerMode ? 1 : 2));
   renderer.setSize(container.clientWidth, container.clientHeight);
-  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.enabled = !lowPowerMode;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   container.appendChild(renderer.domElement);
@@ -144,42 +156,84 @@ function initSakeenaHouse() {
   let progress = 0;
   let target = 0;
   const start = performance.now();
+  let animationFrame = 0;
+  let isIntersecting = false;
+  let isDocumentVisible = !document.hidden;
+  const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function animate(time) {
-    requestAnimationFrame(animate);
+    animationFrame = 0;
+    if (!isIntersecting || !isDocumentVisible || !container.isConnected) return;
 
-    const elapsed = (time - start) % 7000;
+    if (!reducedMotionQuery.matches) {
+      const elapsed = (time - start) % 7000;
 
-    if (elapsed < 2500) {
-      target = elapsed / 2500;
-    } else if (elapsed < 4000) {
-      target = 1;
-    } else {
-      target = 1 - (elapsed - 4000) / 3000;
+      if (elapsed < 2500) {
+        target = elapsed / 2500;
+      } else if (elapsed < 4000) {
+        target = 1;
+      } else {
+        target = 1 - (elapsed - 4000) / 3000;
+      }
+
+      progress += (target - progress) * 0.04;
+
+      parts.forEach((part) => {
+        const original = part.userData.original;
+        const offset = part.userData.offset;
+
+        part.position.set(
+          original.x + offset.x * progress,
+          original.y + offset.y * progress,
+          original.z + offset.z * progress
+        );
+      });
+
+      house.rotation.y = Math.sin(time * 0.0003) * 0.15;
     }
 
-    progress += (target - progress) * 0.04;
-
-    parts.forEach(part => {
-      const original = part.userData.original;
-      const offset = part.userData.offset;
-
-      part.position.set(
-        original.x + offset.x * progress,
-        original.y + offset.y * progress,
-        original.z + offset.z * progress
-      );
-    });
-
-    house.rotation.y = Math.sin(time * 0.0003) * 0.15;
-
     renderer.render(scene, camera);
+    if (!reducedMotionQuery.matches) {
+      animationFrame = requestAnimationFrame(animate);
+    }
   }
 
-  requestAnimationFrame(animate);
+  function updateVisibility() {
+    isDocumentVisible = !document.hidden;
+    if (isIntersecting && isDocumentVisible && !reducedMotionQuery.matches && !animationFrame) {
+      animationFrame = requestAnimationFrame(animate);
+    } else if ((!isIntersecting || !isDocumentVisible || reducedMotionQuery.matches) && animationFrame) {
+      cancelAnimationFrame(animationFrame);
+      animationFrame = 0;
+    }
+
+    if (isIntersecting && isDocumentVisible && reducedMotionQuery.matches) {
+      renderer.render(scene, camera);
+    }
+  }
+
+  if (reducedMotionQuery.addEventListener) {
+    reducedMotionQuery.addEventListener("change", updateVisibility);
+  } else {
+    reducedMotionQuery.addListener(updateVisibility);
+  }
+
+  const visibilityObserver = "IntersectionObserver" in window
+    ? new IntersectionObserver((entries) => {
+      isIntersecting = entries[0].isIntersecting;
+      updateVisibility();
+    })
+    : null;
+  if (visibilityObserver) {
+    visibilityObserver.observe(container);
+  } else {
+    isIntersecting = true;
+    updateVisibility();
+  }
+  document.addEventListener("visibilitychange", updateVisibility);
 
   // Responsive
-  new ResizeObserver(() => {
+  const resizeHouse = () => {
     const width = container.clientWidth;
     const height = container.clientHeight;
 
@@ -188,12 +242,51 @@ function initSakeenaHouse() {
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
     renderer.setSize(width, height);
-  }).observe(container);
+    if (reducedMotionQuery.matches) renderer.render(scene, camera);
+  };
+  const resizeObserver = "ResizeObserver" in window
+    ? new ResizeObserver(resizeHouse)
+    : null;
+  if (resizeObserver) {
+    resizeObserver.observe(container);
+  } else {
+    window.addEventListener("resize", resizeHouse);
+  }
+
+  cleanupActiveHouse = () => {
+    cancelAnimationFrame(animationFrame);
+    visibilityObserver?.disconnect();
+    resizeObserver?.disconnect();
+    document.removeEventListener("visibilitychange", updateVisibility);
+    if (reducedMotionQuery.removeEventListener) {
+      reducedMotionQuery.removeEventListener("change", updateVisibility);
+    } else {
+      reducedMotionQuery.removeListener(updateVisibility);
+    }
+    window.removeEventListener("resize", resizeHouse);
+    container.removeEventListener("click", handleClick);
+    container.removeEventListener("keydown", handleKeydown);
+    house.traverse((object) => {
+      if (!object.isMesh) return;
+      object.geometry.dispose();
+    });
+    [wall, roofMaterial, glass, dark].forEach((material) => material.dispose());
+    renderer.dispose();
+    renderer.domElement.remove();
+  };
 }
 
 initSakeenaHouse();
 
-new MutationObserver(() => initSakeenaHouse()).observe(document.body, {
+new MutationObserver(() => {
+  const container = document.getElementById("sakeena-3d-house");
+  if (activeContainer && activeContainer !== container) {
+    cleanupActiveHouse?.();
+    cleanupActiveHouse = null;
+    activeContainer = null;
+  }
+  initSakeenaHouse();
+}).observe(document.body, {
   childList: true,
   subtree: true
 });

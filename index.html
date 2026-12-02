@@ -6,14 +6,15 @@
   <title>سكينة | Sakina Real Estate — منصة العقارات الذكية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;700;800&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
   <!-- طبقات الخلفية المتحركة وهالة المؤشر وتموجات النقر -->
   <div class="cyber-grid-bg" aria-hidden="true"></div>
   <div class="aurora-layer" aria-hidden="true"></div>
+  <canvas id="constellation-drift-canvas" aria-hidden="true"></canvas>
   <div id="particles-bg" aria-hidden="true"></div>
   <div id="touch-glow" aria-hidden="true"></div>
   <div id="ripple-container" aria-hidden="true"></div>
@@ -45,9 +46,13 @@
         </button>
 
         <a href="#home" class="brand" data-section="home">
-          <div class="brand-badge">س</div>
+          <div class="brand-badge" aria-hidden="true">
+            <svg class="brand-house-icon" viewBox="0 0 24 24" fill="none">
+              <path d="m3 10 9-7 9 7M5 9v12h14V9M9 21v-6h6v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
           <div class="brand-text">
-            <strong>سكينة SAKINA</strong>
+            <strong>Sakina</strong>
             <span>حلول عقارية ذكية ومتكاملة</span>
           </div>
         </a>
@@ -144,7 +149,78 @@
         </div>
       </div>
 
-      <div id="sakeena-3d-house" data-property-id="SK-105" aria-label="عرض العقار ثلاثي الأبعاد" role="button" tabindex="0"></div>
+      <section class="sakina-3d" aria-labelledby="sakina3dTitle">
+        <div class="sakina-3d__content">
+          <div class="sakina-3d__text">
+            <span class="sakina-3d__tag">SAKINA REAL ESTATE</span>
+            <h2 id="sakina3dTitle">اكتشف عقارك بطريقة مختلفة</h2>
+            <p>تفاصيل العقار بتظهر قدامك في تجربة تفاعلية ثلاثية الأبعاد.</p>
+          </div>
+
+          <div class="sakina-3d__scene">
+            <img
+              class="sakina-3d__photo"
+              src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&amp;fit=crop&amp;w=1000&amp;q=75"
+              alt="فيلا عصرية"
+              fetchpriority="high"
+              loading="eager"
+              decoding="async"
+            />
+            <div class="sakina-3d__overlay" aria-hidden="true"></div>
+            <div class="rings-bg" aria-hidden="true">
+              <div class="ring"></div>
+              <div class="ring"></div>
+              <div class="ring"></div>
+              <div class="ring"></div>
+              <div class="ring"></div>
+            </div>
+
+            <svg
+              class="sakina-3d__house"
+              viewBox="0 0 700 450"
+              xmlns="http://www.w3.org/2000/svg"
+              role="img"
+              aria-label="رسم متحرك لمنزل يوضح أجزائه"
+            >
+              <ellipse cx="350" cy="370" rx="240" ry="35" fill="#071b2c" opacity=".25" />
+              <g class="house-base">
+                <path d="M130 300 L350 210 L570 300 L350 390 Z" fill="#dce8ef" stroke="#ffffff" stroke-width="3" />
+                <path d="M130 300 L350 390 L350 410 L130 320 Z" fill="#8da6b8" />
+                <path d="M350 390 L570 300 L570 320 L350 410 Z" fill="#617f95" />
+              </g>
+              <g class="house-ground">
+                <path d="M170 245 L350 170 L530 245 L530 310 L350 385 L170 310 Z" fill="#f4f7fa" stroke="#ffffff" stroke-width="3" />
+                <path d="M350 170 L530 245 L530 310 L350 385 Z" fill="#c5d6e2" />
+                <path d="M300 280 L350 300 L350 375 L300 355 Z" fill="#36556c" />
+                <path d="M350 300 L400 280 L400 355 L350 375 Z" fill="#203e55" />
+                <g class="house-windows">
+                  <path d="M200 260 L250 280 L250 325 L200 305 Z" fill="#6fc7e8" stroke="#ffffff" stroke-width="4" />
+                  <path d="M450 280 L500 260 L500 305 L450 325 Z" fill="#6fc7e8" stroke="#ffffff" stroke-width="4" />
+                </g>
+              </g>
+              <g class="house-upper">
+                <path d="M190 175 L350 105 L510 175 L510 235 L350 305 L190 235 Z" fill="#edf3f7" stroke="#ffffff" stroke-width="3" />
+                <path d="M350 105 L510 175 L510 235 L350 305 Z" fill="#b8ccd9" />
+                <path d="M350 220 L455 175 L455 215 L350 260 Z" fill="#7895aa" />
+                <path d="M350 220 L455 175 L455 185 L350 270 Z" fill="#d9e6ef" />
+                <g class="house-upper-windows">
+                  <path d="M230 180 L275 200 L275 240 L230 220 Z" fill="#69c6e8" stroke="#ffffff" stroke-width="4" />
+                  <path d="M390 160 L435 180 L435 220 L390 200 Z" fill="#69c6e8" stroke="#ffffff" stroke-width="4" />
+                </g>
+              </g>
+              <g class="house-roof">
+                <path d="M140 175 L350 75 L560 175 L520 195 L350 115 L180 195 Z" fill="#263f55" stroke="#ffffff" stroke-width="3" />
+                <path d="M350 75 L560 175 L520 195 L350 115 Z" fill="#152c40" />
+              </g>
+            </svg>
+
+            <div class="sakina-3d__label label-roof"><span>01</span> السقف</div>
+            <div class="sakina-3d__label label-upper"><span>02</span> الدور العلوي</div>
+            <div class="sakina-3d__label label-ground"><span>03</span> الدور الأرضي</div>
+            <div class="sakina-3d__label label-base"><span>04</span> القاعدة</div>
+          </div>
+        </div>
+      </section>
 
       <div class="panel-card tilt-card">
         <div class="panel-header">
@@ -678,10 +754,8 @@
     </form>
   </div>
 
-  <script src="js/effects.js"></script>
-  <script src="js/robot-guide.js"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script type="module" src="house-animation.js"></script>
-  <script src="js/app.js"></script>
+  <script defer src="js/effects.js"></script>
+  <script defer src="js/robot-guide.js"></script>
+  <script defer src="js/app.js"></script>
 </body>
 </html>
