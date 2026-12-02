@@ -294,6 +294,7 @@ class SakinaApp {
     this.compareList = JSON.parse(localStorage.getItem("sakina_compare") || "[]");
     this.seenIds = JSON.parse(localStorage.getItem("sakina_seen") || "[]");
     this.bookings = JSON.parse(localStorage.getItem("sakina_bookings") || "[]");
+    this.currentUser = this.loadSession();
     this.hideSeen = false;
     this.filterMode = "all";
     this.activeSection = "home";
@@ -328,6 +329,176 @@ class SakinaApp {
 
   saveProperties() {
     localStorage.setItem("sakina_db_v1", JSON.stringify(this.properties));
+  }
+
+  loadSession() {
+    try {
+      return JSON.parse(localStorage.getItem("sakina_session") ||
+        sessionStorage.getItem("sakina_session") || "null");
+    } catch (_) {
+      return null;
+    }
+  }
+
+  async hashPassword(password) {
+    if (window.crypto?.subtle) {
+      const bytes = new TextEncoder().encode(`sakina:${password}`);
+      const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest)).map((byte) =>
+        byte.toString(16).padStart(2, "0")
+      ).join("");
+    }
+    return Array.from(password).reverse().join("");
+  }
+
+  getUsers() {
+    try {
+      return JSON.parse(localStorage.getItem("sakina_users") || "[]");
+    } catch (_) {
+      return [];
+    }
+  }
+
+  saveSession(user, remember) {
+    const session = { name: user.name, email: user.email };
+    if (remember) {
+      localStorage.setItem("sakina_session", JSON.stringify(session));
+      sessionStorage.removeItem("sakina_session");
+    } else {
+      sessionStorage.setItem("sakina_session", JSON.stringify(session));
+      localStorage.removeItem("sakina_session");
+    }
+    this.currentUser = session;
+  }
+
+  clearSession() {
+    localStorage.removeItem("sakina_session");
+    sessionStorage.removeItem("sakina_session");
+    this.currentUser = null;
+  }
+
+  updateAuthUi() {
+    const authBtn = document.getElementById("authBtn");
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const accountPanel = document.getElementById("accountPanel");
+    const authTabs = document.querySelector(".auth-tabs");
+    if (!authBtn) return;
+
+    if (this.currentUser) {
+      authBtn.textContent = this.currentUser.name;
+      authBtn.title = this.currentUser.email;
+      if (loginForm) loginForm.hidden = true;
+      if (signupForm) signupForm.hidden = true;
+      if (authTabs) authTabs.hidden = true;
+      if (accountPanel) {
+        accountPanel.hidden = false;
+        document.getElementById("accountName").textContent = this.currentUser.name;
+        document.getElementById("accountEmail").textContent = this.currentUser.email;
+        document.getElementById("accountAvatar").textContent =
+          this.currentUser.name.trim().charAt(0).toUpper || "م";
+      }
+    } else {
+      authBtn.textContent = document.documentElement.lang === "en"
+        ? "Log in"
+        : "تسجيل الدخول";
+      if (accountPanel) accountPanel.hidden = true;
+      if (loginForm) loginForm.hidden = false;
+      if (signupForm) signupForm.hidden = true;
+      if (authTabs) authTabs.hidden = false;
+    }
+  }
+
+  requireAuthForDatabase() {
+    if (this.currentUser) return true;
+    this.openModal("authModal");
+    const loginError = document.getElementById("loginError");
+    if (loginError) {
+      loginError.textContent = "سجل الدخول لإضافة أو تعديل أو حذف بيانات العقارات.";
+    }
+    return false;
+  }
+
+  bindAuth() {
+    const authBtn = document.getElementById("authBtn");
+    const modal = document.getElementById("authModal");
+    if (!authBtn || !modal) return;
+
+    this.updateAuthUi();
+    authBtn.addEventListener("click", () => this.openModal("authModal"));
+    if (!this.currentUser) {
+      window.setTimeout(() => {
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("auth-required");
+      }, 250);
+    }
+
+    document.querySelectorAll("[data-auth-tab]").forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const mode = tab.dataset.authTab;
+        document.querySelectorAll("[data-auth-tab]").forEach((item) =>
+          item.classList.toggle("active", item === tab)
+        );
+        document.getElementById("loginForm").hidden = mode !== "login";
+        document.getElementById("signupForm").hidden = mode !== "signup";
+        document.getElementById("loginError").textContent = "";
+        document.getElementById("signupError").textContent = "";
+      });
+    });
+
+    document.getElementById("signupForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const password = document.getElementById("signupPassword").value;
+      const error = document.getElementById("signupError");
+      const users = this.getUsers();
+      if (users.some((user) => user.email === email)) {
+        error.textContent = "يوجد حساب بهذا البريد الإلكتروني بالفعل.";
+        return;
+      }
+      const passwordHash = await this.hashPassword(password);
+      users.push({ name, email, passwordHash, createdAt: Date.now() });
+      localStorage.setItem("sakina_users", JSON.stringify(users));
+      this.saveSession({ name, email }, true);
+      e.target.reset();
+      this.updateAuthUi();
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("auth-required");
+    });
+
+    document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+      const remember = document.getElementById("rememberLogin").checked;
+      const error = document.getElementById("loginError");
+      const passwordHash = await this.hashPassword(password);
+      const user = this.getUsers().find((item) =>
+        item.email === email && item.passwordHash === passwordHash
+      );
+      if (!user) {
+        error.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+        return;
+      }
+      this.saveSession(user, remember);
+      e.target.reset();
+      this.updateAuthUi();
+      modal.classList.remove("open");
+      modal.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("auth-required");
+    });
+
+    document.getElementById("logoutBtn")?.addEventListener("click", () => {
+      this.clearSession();
+      this.updateAuthUi();
+      modal.classList.remove("open");
+      modal.classList.add("open");
+      modal.setAttribute("aria-hidden", "false");
+      document.body.classList.add("auth-required");
+    });
   }
 
   formatPrice(egpAmount) {
@@ -418,6 +589,7 @@ class SakinaApp {
     this.bindDrawer();
     this.bindNavigation();
     this.bindFeaturedHomeControls();
+    this.bindAuth();
     this.bindWelcomeOverlay();
     this.bindTopbarControls();
     this.bindFilters();
@@ -458,6 +630,11 @@ class SakinaApp {
     const enterBtn = document.getElementById("welcomeEnterBtn");
     if (!overlay || !enterBtn) return;
 
+    if (!this.currentUser) {
+      overlay.setAttribute("aria-hidden", "true");
+      return;
+    }
+
     const closeOverlay = () => {
       overlay.classList.remove("open");
       overlay.setAttribute("aria-hidden", "true");
@@ -496,7 +673,13 @@ class SakinaApp {
       }
     };
 
-    openBtn?.addEventListener("click", () => toggle(true));
+    openBtn?.addEventListener("click", () => {
+      if (!this.currentUser) {
+        this.openModal("authModal");
+        return;
+      }
+      toggle(true);
+    });
     closeBtn?.addEventListener("click", () => toggle(false));
     backdrop?.addEventListener("click", () => toggle(false));
   }
@@ -556,6 +739,10 @@ class SakinaApp {
   }
 
   switchSection(sectionKey) {
+    if (!this.currentUser) {
+      this.openModal("authModal");
+      return;
+    }
     if (!SECTION_LABELS[sectionKey]) return;
     this.activeSection = sectionKey;
 
@@ -1361,6 +1548,7 @@ class SakinaApp {
   bindDatabase() {
     document.getElementById("dbForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
+      if (!this.requireAuthForDatabase()) return;
       const newItem = {
         id: `SK-${Math.floor(200 + Math.random() * 799)}`,
         title: document.getElementById("dbTitle").value.trim(),
@@ -1398,6 +1586,10 @@ class SakinaApp {
     });
 
     document.getElementById("importJsonInput")?.addEventListener("change", (e) => {
+      if (!this.requireAuthForDatabase()) {
+        e.target.value = "";
+        return;
+      }
       const file = e.target.files?.[0];
       if (!file) return;
       const reader = new FileReader();
@@ -1416,6 +1608,7 @@ class SakinaApp {
     });
 
     document.getElementById("resetDbBtn")?.addEventListener("click", () => {
+      if (!this.requireAuthForDatabase()) return;
       this.properties = [...DEFAULT_PROPERTIES];
       this.saveProperties();
       this.renderDbTable();
@@ -1440,6 +1633,7 @@ class SakinaApp {
   }
 
   deleteDbItem(id) {
+    if (!this.requireAuthForDatabase()) return;
     this.properties = this.properties.filter((p) => p.id !== id);
     this.saveProperties();
     this.renderDbTable();
@@ -1557,7 +1751,14 @@ class SakinaApp {
   }
 
   openModal(modalId, propertyId = null) {
+    if (!this.currentUser && modalId !== "authModal") {
+      document.getElementById("authModal")?.classList.add("open");
+      document.getElementById("authModal")?.setAttribute("aria-hidden", "false");
+      document.body.classList.add("auth-required");
+      return;
+    }
     document.getElementById(modalId)?.classList.add("open");
+    if (modalId === "authModal") this.updateAuthUi();
     if (modalId === "bookingModal") {
       const sel = document.getElementById("bookingPropertySelect");
       if (sel) {
@@ -1641,13 +1842,18 @@ class SakinaApp {
 
     document.querySelectorAll(".close-modal-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        btn.closest(".modal-backdrop")?.classList.remove("open");
+        const backdrop = btn.closest(".modal-backdrop");
+        if (backdrop?.id === "authModal" && !this.currentUser) return;
+        backdrop?.classList.remove("open");
       });
     });
 
     document.querySelectorAll(".modal-backdrop").forEach((backdrop) => {
       backdrop.addEventListener("click", (e) => {
-        if (e.target === backdrop) backdrop.classList.remove("open");
+        if (e.target === backdrop) {
+          if (backdrop.id === "authModal" && !this.currentUser) return;
+          backdrop.classList.remove("open");
+        }
       });
     });
 
