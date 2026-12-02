@@ -284,7 +284,14 @@ const UI_TRANSLATIONS = {
   "صباحاً": "Morning",
   "مساءً": "Evening",
   "واتساب فقط": "WhatsApp Only",
-  "اكتب اسمك الكامل": "Enter your full name"
+  "اكتب اسمك الكامل": "Enter your full name",
+  "البريد الإلكتروني أو اسم المستخدم": "Email or username",
+  "البريد الإلكتروني (اختياري)": "Email (optional)",
+  "اسم المستخدم (اختياري)": "Username (optional)",
+  "اسم المستخدم": "Username",
+  "أدخل البريد الإلكتروني أو اسم المستخدم للمتابعة.": "Enter an email or username to continue.",
+  "البريد الإلكتروني أو اسم المستخدم مستخدم بالفعل.": "That email or username is already in use.",
+  "البريد الإلكتروني أو اسم المستخدم أو كلمة المرور غير صحيحة.": "The email, username, or password is incorrect."
 };
 
 class SakinaApp {
@@ -360,7 +367,7 @@ class SakinaApp {
   }
 
   saveSession(user, remember) {
-    const session = { name: user.name, email: user.email };
+    const session = { name: user.name, email: user.email || "", username: user.username || "" };
     if (remember) {
       localStorage.setItem("sakina_session", JSON.stringify(session));
       sessionStorage.removeItem("sakina_session");
@@ -394,7 +401,8 @@ class SakinaApp {
       if (accountPanel) {
         accountPanel.hidden = false;
         document.getElementById("accountName").textContent = this.currentUser.name;
-        document.getElementById("accountEmail").textContent = this.currentUser.email;
+        document.getElementById("accountEmail").textContent =
+          this.currentUser.email || this.currentUser.username;
         document.getElementById("accountAvatar").textContent =
           this.currentUser.name.trim().charAt(0).toUpper || "م";
       }
@@ -451,17 +459,29 @@ class SakinaApp {
       e.preventDefault();
       const name = document.getElementById("signupName").value.trim();
       const email = document.getElementById("signupEmail").value.trim().toLowerCase();
+      const username = document.getElementById("signupUsername").value.trim().toLowerCase();
       const password = document.getElementById("signupPassword").value;
       const error = document.getElementById("signupError");
       const users = this.getUsers();
-      if (users.some((user) => user.email === email)) {
-        error.textContent = "يوجد حساب بهذا البريد الإلكتروني بالفعل.";
+      if (!email && !username) {
+        error.textContent = "أدخل البريد الإلكتروني أو اسم المستخدم للمتابعة.";
+        return;
+      }
+      const identifiers = [email, username].filter(Boolean);
+      if (users.some((user) =>
+        identifiers.some((identifier) =>
+          [user.email, user.username].some((existing) =>
+            String(existing || "").trim().toLowerCase() === identifier
+          )
+        )
+      )) {
+        error.textContent = "البريد الإلكتروني أو اسم المستخدم مستخدم بالفعل.";
         return;
       }
       const passwordHash = await this.hashPassword(password);
-      users.push({ name, email, passwordHash, createdAt: Date.now() });
+      users.push({ name, email, username, passwordHash, createdAt: Date.now() });
       localStorage.setItem("sakina_users", JSON.stringify(users));
-      this.saveSession({ name, email }, true);
+      this.saveSession({ name, email, username }, true);
       e.target.reset();
       this.updateAuthUi();
       modal.classList.remove("open");
@@ -471,16 +491,18 @@ class SakinaApp {
 
     document.getElementById("loginForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const identifier = document.getElementById("loginEmail").value.trim().toLowerCase();
       const password = document.getElementById("loginPassword").value;
       const remember = document.getElementById("rememberLogin").checked;
       const error = document.getElementById("loginError");
       const passwordHash = await this.hashPassword(password);
       const user = this.getUsers().find((item) =>
-        item.email === email && item.passwordHash === passwordHash
+        [item.email, item.username].some((value) =>
+          String(value || "").trim().toLowerCase() === identifier
+        ) && item.passwordHash === passwordHash
       );
       if (!user) {
-        error.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+        error.textContent = "البريد الإلكتروني أو اسم المستخدم أو كلمة المرور غير صحيحة.";
         return;
       }
       this.saveSession(user, remember);
@@ -586,6 +608,9 @@ class SakinaApp {
   }
 
   init() {
+    const voiceConfig = window.SAKINA_VOICE_CONFIG || {};
+    window.SakinaRobot.setHamidConfig(voiceConfig.apiKey, voiceConfig.voiceId);
+
     this.bindDrawer();
     this.bindNavigation();
     this.bindFeaturedHomeControls();
@@ -630,28 +655,22 @@ class SakinaApp {
     const enterBtn = document.getElementById("welcomeEnterBtn");
     if (!overlay || !enterBtn) return;
 
-    if (!this.currentUser) {
-      overlay.setAttribute("aria-hidden", "true");
-      return;
-    }
-
     const closeOverlay = () => {
       overlay.classList.remove("open");
       overlay.setAttribute("aria-hidden", "true");
-      sessionStorage.setItem("sakina_welcome_seen", "true");
     };
 
     enterBtn.addEventListener("click", () => {
       closeOverlay();
+      window.SakinaRobot.welcomeVoice();
     });
 
-    if (!sessionStorage.getItem("sakina_welcome_seen")) {
-      window.setTimeout(() => {
-        overlay.classList.add("open");
-        overlay.setAttribute("aria-hidden", "false");
-        window.setTimeout(closeOverlay, 5200);
-      }, 320);
-    }
+    window.setTimeout(() => {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      window.SakinaRobot.welcomeVoice();
+      window.setTimeout(closeOverlay, 5200);
+    }, 320);
   }
 
   bindDrawer() {

@@ -72,6 +72,7 @@
         <button id="authBtn" class="pill-btn glow-btn" type="button">
           تسجيل الدخول
         </button>
+        <button id="hamidMuteBtn" class="icon-btn" type="button" title="كتم صوت Hamid" aria-label="كتم صوت Hamid">🔊</button>
         <button id="themeToggleBtn" class="icon-btn" type="button" title="تبديل الوضع النهاري والليلي" aria-label="تبديل الوضع النهاري والليلي">
           🌓
         </button>
@@ -646,8 +647,8 @@
         <button id="signupTab" type="button" class="auth-tab" data-auth-tab="signup">إنشاء حساب</button>
       </div>
       <form id="loginForm" class="modal-form auth-form">
-        <label>البريد الإلكتروني
-          <input id="loginEmail" type="email" autocomplete="email" required placeholder="example@email.com" />
+        <label>البريد الإلكتروني أو اسم المستخدم
+          <input id="loginEmail" type="text" autocomplete="username" required placeholder="البريد الإلكتروني أو اسم المستخدم" />
         </label>
         <label>كلمة المرور
           <input id="loginPassword" type="password" autocomplete="current-password" minlength="6" required placeholder="••••••••" />
@@ -663,8 +664,11 @@
         <label>الاسم
           <input id="signupName" type="text" autocomplete="name" required placeholder="اسمك الكامل" />
         </label>
-        <label>البريد الإلكتروني
-          <input id="signupEmail" type="email" autocomplete="email" required placeholder="example@email.com" />
+        <label>البريد الإلكتروني (اختياري)
+          <input id="signupEmail" type="email" autocomplete="email" placeholder="example@email.com" />
+        </label>
+        <label>اسم المستخدم (اختياري)
+          <input id="signupUsername" type="text" autocomplete="username" placeholder="اسم المستخدم" />
         </label>
         <label>كلمة المرور
           <input id="signupPassword" type="password" autocomplete="new-password" minlength="6" required placeholder="٦ أحرف على الأقل" />
@@ -812,6 +816,12 @@
     </form>
   </div>
 
+  <script>
+    window.SAKINA_VOICE_CONFIG = {
+      apiKey: "",
+      voiceId: ""
+    };
+  </script>
   <script defer src="js/effects.js"></script>
   <script defer src="js/robot-guide.js"></script>
   <script defer src="js/app.js"></script>

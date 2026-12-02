@@ -2,11 +2,18 @@ class SakinaRobotGuide {
   constructor() {
     this.bubbleText = document.getElementById("robotSpeechText");
     this.avatarBtn = document.getElementById("robotAvatarBtn");
+    this.speakCurrentBtn = document.getElementById("robotSpeakCurrentBtn");
     this.lastText = "";
     this.voiceEnabled = false;
     this.language = document.documentElement.lang === "en" ? "en" : "ar";
     this.selectedVoiceName = "";
     this.availableVoices = [];
+    this.hamidMuted = false;
+    this.hamidAudio = null;
+    this.hamidConfig = {
+      apiKey: "",
+      voiceId: ""
+    };
     this.voiceConfig = {
       rate: 0.82,
       pitch: 1.0,
@@ -96,9 +103,85 @@ class SakinaRobotGuide {
     if (this.bubbleText) {
       this.bubbleText.textContent = text;
     }
-    this.voiceEnabled = false;
-    window.speechSynthesis?.cancel();
+    this.playHamidSpeech(text);
     this.avatarBtn?.classList.remove("speaking");
+  }
+
+  speakWithBrowser(text) {
+    if (!("speechSynthesis" in window) || !text?.trim()) return;
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(this.prepareText(text));
+    utterance.lang = this.language === "en" ? "en-US" : "ar-EG";
+    utterance.rate = this.voiceConfig.rate;
+    utterance.pitch = this.voiceConfig.pitch;
+    utterance.volume = this.voiceConfig.volume;
+    const voice = this.pickVoice();
+    if (voice) utterance.voice = voice;
+    utterance.onstart = () => this.avatarBtn?.classList.add("speaking");
+    utterance.onend = () => this.avatarBtn?.classList.remove("speaking");
+    utterance.onerror = () => this.avatarBtn?.classList.remove("speaking");
+    window.speechSynthesis.speak(utterance);
+  }
+
+  async playHamidSpeech(text) {
+    if (this.hamidMuted || !text?.trim()) return;
+    if (!this.hamidConfig.apiKey || !this.hamidConfig.voiceId) {
+      this.speakWithBrowser(text);
+      return;
+    }
+
+    if (this.hamidAudio) {
+      this.hamidAudio.pause();
+      this.hamidAudio.currentTime = 0;
+    }
+
+    try {
+      const response = await fetch(
+        `https://api.elevenlabs.io/v1/text-to-speech/${this.hamidConfig.voiceId}`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "xi-api-key": this.hamidConfig.apiKey
+          },
+          body: JSON.stringify({
+            text,
+            model_id: "eleven_multilingual_v2",
+            voice_settings: {
+              stability: 0.6,
+              similarity_boost: 0.75
+            }
+          })
+        }
+      );
+      if (!response.ok) throw new Error("فشل توليد صوت Hamid");
+
+      const blob = await response.blob();
+      const url = URL.createObjectURL(blob);
+      this.hamidAudio = new Audio(url);
+      this.avatarBtn?.classList.add("speaking");
+      this.hamidAudio.onended = () => this.avatarBtn?.classList.remove("speaking");
+      await this.hamidAudio.play();
+    } catch (error) {
+      this.avatarBtn?.classList.remove("speaking");
+      console.error(error);
+      this.speakWithBrowser(text);
+    }
+  }
+
+  setHamidConfig(apiKey, voiceId) {
+    this.hamidConfig.apiKey = String(apiKey || "").trim();
+    this.hamidConfig.voiceId = String(voiceId || "").trim();
+  }
+
+  toggleMute() {
+    this.hamidMuted = !this.hamidMuted;
+    if (this.hamidMuted) {
+      if (this.hamidAudio) this.hamidAudio.pause();
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+    this.avatarBtn?.classList.remove("speaking");
+    return this.hamidMuted;
   }
 
   prepareText(rawText) {
@@ -232,7 +315,12 @@ class SakinaRobotGuide {
   }
 
   bindEvents() {
-    window.speechSynthesis?.cancel();
+    const muteBtn = document.getElementById("hamidMuteBtn");
+    muteBtn?.addEventListener("click", () => {
+      const muted = this.toggleMute();
+      muteBtn.textContent = muted ? "🔇" : "🔊";
+      muteBtn.title = muted ? "تشغيل صوت Hamid" : "كتم صوت Hamid";
+    });
   }
 }
 
