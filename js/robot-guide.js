@@ -2,10 +2,8 @@ class SakinaRobotGuide {
   constructor() {
     this.bubbleText = document.getElementById("robotSpeechText");
     this.avatarBtn = document.getElementById("robotAvatarBtn");
-    this.speakCurrentBtn = document.getElementById("robotSpeakCurrentBtn");
-    this.voiceBtn = document.getElementById("robotVoiceBtn");
-    this.stopVoiceBtn = document.getElementById("robotStopVoiceBtn");
     this.lastText = "";
+    this.voiceEnabled = false;
     this.language = document.documentElement.lang === "en" ? "en" : "ar";
     this.selectedVoiceName = "";
     this.availableVoices = [];
@@ -98,24 +96,9 @@ class SakinaRobotGuide {
     if (this.bubbleText) {
       this.bubbleText.textContent = text;
     }
-
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-      const cleanText = this.prepareText(text);
-      if (!cleanText) return;
-
-      const utter = new SpeechSynthesisUtterance(cleanText);
-      const matchingVoice = this.pickVoice();
-      utter.lang = matchingVoice?.lang || (this.language === "en" ? "en-US" : "ar-EG");
-      utter.rate = this.language === "en" ? 0.9 : this.voiceConfig.rate;
-      utter.pitch = this.voiceConfig.pitch;
-      utter.volume = this.voiceConfig.volume;
-      if (matchingVoice) utter.voice = matchingVoice;
-      utter.onstart = () => this.avatarBtn?.classList.add("speaking");
-      utter.onend = () => this.avatarBtn?.classList.remove("speaking");
-      utter.onerror = () => this.avatarBtn?.classList.remove("speaking");
-      window.speechSynthesis.speak(utter);
-    }
+    this.voiceEnabled = false;
+    window.speechSynthesis?.cancel();
+    this.avatarBtn?.classList.remove("speaking");
   }
 
   prepareText(rawText) {
@@ -198,9 +181,8 @@ class SakinaRobotGuide {
   }
 
   stopSpeech() {
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.cancel();
-    }
+    this.voiceEnabled = false;
+    window.speechSynthesis?.cancel();
     this.avatarBtn?.classList.remove("speaking");
   }
 
@@ -250,25 +232,7 @@ class SakinaRobotGuide {
   }
 
   bindEvents() {
-    this.voiceBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      this.cycleVoice();
-    });
-    this.speakCurrentBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      if (this.lastText) {
-        this.speak(this.lastText);
-      } else {
-        this.welcomeVoice();
-      }
-    });
-    this.stopVoiceBtn?.addEventListener("click", (e) => {
-      e.stopPropagation();
-      this.stopSpeech();
-    });
-    if ("speechSynthesis" in window) {
-      window.speechSynthesis.onvoiceschanged = () => this.pickVoice();
-    }
+    window.speechSynthesis?.cancel();
   }
 }
 

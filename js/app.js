@@ -446,13 +446,8 @@ class SakinaApp {
       this.applyInterfaceLanguage("en");
     }
 
-    document.getElementById("voiceWelcomeBtn")?.addEventListener("click", () => {
-      window.SakinaRobot.welcomeVoice();
-    });
-
     window.setTimeout(() => {
       window.SakinaRobot.setLanguage(document.documentElement.lang === "en" ? "en" : "ar");
-      window.SakinaRobot.welcomeVoice();
     }, 900);
 
     this.startFeaturedHomeAutoplay();
@@ -471,7 +466,6 @@ class SakinaApp {
 
     enterBtn.addEventListener("click", () => {
       closeOverlay();
-      window.SakinaRobot.welcomeVoice();
     });
 
     if (!sessionStorage.getItem("sakina_welcome_seen")) {
